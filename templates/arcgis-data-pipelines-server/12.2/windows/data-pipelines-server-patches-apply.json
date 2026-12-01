@@ -1,0 +1,17 @@
+{
+    "arcgis": {
+        "run_as_user": "arcgis",
+        "repository": {
+            "patches": "C:\\Software\\Archives\\Patches"
+        },
+        "data_pipelines_server": {
+            "install_dir": "C:\\Program Files\\ArcGIS\\DataPipelines",
+            "patches": [
+                "ArcGIS-122-DP-*.msp"
+            ]
+        }
+    },
+    "run_list": [
+        "recipe[arcgis-data-pipelines::install_patches]"
+    ]
+}

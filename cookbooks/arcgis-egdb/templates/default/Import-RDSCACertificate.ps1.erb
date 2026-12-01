@@ -1,0 +1,58 @@
+$ErrorActionPreference = 'Stop'
+
+$metadataBaseUrl = 'http://169.254.169.254/latest'
+$token = Invoke-RestMethod -Method Put -Uri "$metadataBaseUrl/api/token" `
+  -Headers @{ 'X-aws-ec2-metadata-token-ttl-seconds' = '21600' } `
+  -TimeoutSec 2
+$region = Invoke-RestMethod -Uri "$metadataBaseUrl/meta-data/placement/region" `
+  -Headers @{ 'X-aws-ec2-metadata-token' = $token } `
+  -TimeoutSec 2
+
+if ([string]::IsNullOrWhiteSpace($region)) {
+  throw 'EC2 instance metadata did not return an AWS Region.'
+}
+
+$bundlePath = Join-Path $env:TEMP "$region-rds-ca-bundle.p7b"
+$truststoreHost = 'truststore.pki.rds.amazonaws.com'
+
+if ($region -like 'us-gov-*') {
+  $truststoreHost = 'truststore.pki.us-gov-west-1.rds.amazonaws.com'
+}
+
+$bundleUrl = "https://$truststoreHost/$region/$region-bundle.p7b"
+
+try {
+  Invoke-WebRequest -Uri $bundleUrl -OutFile $bundlePath -UseBasicParsing
+
+  $bundleCertificates = [System.Security.Cryptography.X509Certificates.X509Certificate2Collection]::new()
+  $bundleCertificates.Import($bundlePath)
+  $rootCertificates = $bundleCertificates | Where-Object { $_.Subject -eq $_.Issuer }
+
+  if (-not $rootCertificates) {
+    throw "No root CA certificates were found in the RDS bundle for region '$region'."
+  }
+
+  $rootStore = [System.Security.Cryptography.X509Certificates.X509Store]::new(
+    [System.Security.Cryptography.X509Certificates.StoreName]::Root,
+    [System.Security.Cryptography.X509Certificates.StoreLocation]::LocalMachine)
+  $rootStore.Open([System.Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite)
+
+  try {
+    foreach ($certificate in $rootCertificates) {
+      $installed = $rootStore.Certificates | Where-Object {
+        $_.Thumbprint -eq $certificate.Thumbprint
+      }
+
+      if (-not $installed) {
+        $rootStore.Add($certificate)
+        Write-Host "Installed Amazon RDS root CA: $($certificate.Subject)"
+      }
+    }
+  }
+  finally {
+    $rootStore.Close()
+  }
+}
+finally {
+  Remove-Item $bundlePath -Force -ErrorAction SilentlyContinue
+}

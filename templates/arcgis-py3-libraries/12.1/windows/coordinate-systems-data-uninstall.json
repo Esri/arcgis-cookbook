@@ -1,0 +1,5 @@
+{
+  "run_list": [
+    "recipe[arcgis-py3-libraries::uninstall_coordinate_systems_data]"
+  ]
+}

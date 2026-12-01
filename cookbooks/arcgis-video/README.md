@@ -3,7 +3,7 @@ layout: default
 title: "arcgis-video cookbook"
 category: cookbooks
 item: arcgis-video
-version: 5.4.0
+version: 5.5.0
 latest: true
 ---
 
@@ -18,6 +18,7 @@ This cookbook installs and configures ArcGIS Video Server.
 * 11.5
 * 12.0
 * 12.1
+* 12.2
 
 ## Supported ArcGIS software
 
@@ -59,7 +60,7 @@ The following cookbooks are required:
 * `node['arcgis']['video_server']['log_dir']` = ArcGIS Video Server log directory. Default value is `C:\arcgisvideoserver\logs` on Windows and `/<install directory>/usr/logs` on Linux.
 * `node['arcgis']['video_server']['max_log_file_age']` = ArcGIS Video Server maximum log file age. Default value is `90`.
 * `node['arcgis']['video_server']['setup_archive']` = Path to the ArcGIS Video Server setup archive. Default value depends on `node['arcgis']['version']` attribute value.
-* `node['arcgis']['video_server']['setup']` = The location of the ArcGIS Video Server setup executable. Default location is `%USERPROFILE%\Documents\ArcGIS12.0\VideoServer\Setup.exe` on Windows and `/opt/arcgis/12.0/VideoServer/Setup` on Linux.
+* `node['arcgis']['video_server']['setup']` = The location of the ArcGIS Video Server setup executable. Default location is `%USERPROFILE%\Documents\ArcGIS12.2\VideoServer\Setup.exe` on Windows and `/opt/arcgis/12.2/VideoServer/Setup` on Linux.
 * `node['arcgis']['video_server']['configure_autostart']` = If set to true, on Linux the Video Server is configured to start with the operating system. Default value is `true`.
 * `node['arcgis']['video_server']['admin_username']` = Primary ArcGIS Video Server administrator user name. Default user name is `siteadmin`.
 * `node['arcgis']['video_server']['admin_password']` = Primary ArcGIS Video Server administrator password. Default value is `nil`.
@@ -119,10 +120,10 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.0",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "video_server": {
-            "setup_archive": "/opt/software/esri/ArcGIS_Video_Server_Linux_120_197846.tar.gz",
+            "setup_archive": "/opt/software/esri/ArcGIS_Video_Server_Linux_122_202891.tar.gz",
             "authorization_file": "/opt/software/esri/videoserver.prvc",
             "install_dir": "/home/arcgis",
             "server_directories_root": "/home/arcgis/video/usr/directories",
@@ -146,14 +147,14 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.0",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "web_server": {
             "webapp_dir": "/opt/tomcat_arcgis/webapps"
         },
         "web_adaptor": {
             "install_dir": "/",
-            "setup_archive": "/opt/software/esri/ArcGIS_Web_Adaptor_Java_Linux_120_197824.tar.gz"
+            "setup_archive": "/opt/software/esri/ArcGIS_Web_Adaptor_Java_Linux_122_202881.tar.gz"
         },
         "video_server": {
             "wa_name": "video"
@@ -196,10 +197,10 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.0",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "video_server": {
-            "setup_archive": "/opt/software/esri/ArcGIS_Video_Server_Linux_120_197846.tar.gz",
+            "setup_archive": "/opt/software/esri/ArcGIS_Video_Server_Linux_122_202891.tar.gz",
             "authorization_file": "/opt/software/esri/videoserver.prvc",
             "admin_username": "siteadmin",
             "admin_password": "<password>",
@@ -230,10 +231,10 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.0",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "video_server": {
-            "setup_archive": "/opt/software/esri/ArcGIS_Video_Server_Linux_120_197846.tar.gz",
+            "setup_archive": "/opt/software/esri/ArcGIS_Video_Server_Linux_122_202891.tar.gz",
             "authorization_file": "/opt/software/esri/videoserver.prvc",
             "admin_username": "siteadmin",
             "admin_password": "<password>",
@@ -242,6 +243,10 @@ Attributes used by the recipe:
             "configure_autostart": true,
             "install_system_requirements": true,
             "log_dir": "/home/arcgis/video/usr/logs"
+        },
+        "portal": {
+            "admin_username": "siteadmin",
+            "admin_password": "<password>"
         }
     },
     "run_list": [
@@ -259,14 +264,14 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.0",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "web_server": {
             "webapp_dir": "/opt/tomcat_arcgis/webapps"
         },
         "web_adaptor": {
             "install_dir": "/",
-            "setup_archive": "/opt/software/esri/ArcGIS_Web_Adaptor_Java_Linux_120_197824.tar.gz"
+            "setup_archive": "/opt/software/esri/ArcGIS_Web_Adaptor_Java_Linux_122_202881.tar.gz"
         },
         "video_server": {
             "url": "https://hostname:21443",
@@ -291,7 +296,7 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.0",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "video_server": {
             "install_dir": "/home/arcgis"
@@ -312,7 +317,7 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.0",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "web_server": {
             "webapp_dir": "/opt/tomcat_arcgis/webapps"

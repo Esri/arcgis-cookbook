@@ -3,7 +3,7 @@ layout: default
 title: "arcgis-repository cookbook"
 category: cookbooks
 item: arcgis-repository
-version: 5.4.0
+version: 5.5.0
 latest: true
 ---
 
@@ -22,6 +22,7 @@ arcgis-repository cookbook downloads ArcGIS software setup archives from remote 
 * 11.5
 * 12.0
 * 12.1
+* 12.2
 
 ## Platforms
 
@@ -56,6 +57,9 @@ The following cookbooks are required:
 * `node['arcgis']['repository']['shared']` = If `true`, a network share is created for the local repository path. Default value is `false`. 
 * `node['arcgis']['repository']['patches']` = Path to folder with hot fixes and patches for ArcGIS Enterprise software. The default path on Windows is `%USERPROFILE%\Software\Esri\patches`. On Linux, it is `/opt/software/esri/patches`.
 * `node['arcgis']['repository']['server']['url']` = Remote ArcGIS software repository URL. The default URL is `https://devops.arcgis.com/arcgis`.
+* `node['arcgis']['repository']['server']['token_service_url']` = Remote ArcGIS software repository token service URL. The default URL is `https://www.arcgis.com/sharing/rest/generateToken`.
+* `node['arcgis']['repository']['server']['username']` = Remote ArcGIS software repository user name. Default value is `nil`.
+* `node['arcgis']['repository']['server']['password']` = Remote ArcGIS software repository user password. Default value is `nil`.
 * `node['arcgis']['repository']['server']['key']` = Remote ArcGIS software repository key.
 * `node['arcgis']['repository']['server']['s3bucket']` = Remote ArcGIS software repository S3 bucket name.
 * `node['arcgis']['repository']['server']['region']` = Remote ArcGIS software repository S3 bucket region id.
@@ -177,7 +181,7 @@ Attributes used by the recipe:
         "url": "https://downloads.arcgis.com",
         "token_service_url": "https://www.arcgis.com/sharing/rest/generateToken",
         "username": "<ArcGIS Online username>",
-        "password": "<ArcGIS Online>"
+        "password": "<ArcGIS Online password>"
       },
       "files": {
         "<file name>": {
@@ -221,7 +225,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "11.1",
+    "version": "12.2",
     "repository": {
       "local_patches": "C:\\Software\\Archives\\Patches",
       "patch_notification": {

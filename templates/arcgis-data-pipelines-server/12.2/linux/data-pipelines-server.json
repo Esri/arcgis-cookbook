@@ -1,0 +1,28 @@
+{
+    "arcgis": {
+        "version": "12.2",
+        "run_as_user": "arcgis",
+        "repository": {
+            "archives": "/opt/software/archives",
+            "setups": "/opt/software/setups"
+        },
+        "data_pipelines_server": {
+            "install_dir": "/opt",
+            "install_system_requirements": true,
+            "authorization_file": "/opt/software/authorization_files/12.2/data_pipelines_server.prvc",
+            "admin_username": "<data_pipelines_server_admin_username>",
+            "admin_password": "<data_pipelines_server_admin_password>",
+            "directories_root": "/net/fileserver/gisdata/arcgisdatapipelinesserver",
+            "config_store_type": "FILESYSTEM",
+            "config_store_connection_string": "/net/fileserver/gisdata/arcgisdatapipelinesserver/config-store",
+            "log_level": "WARNING",
+            "log_dir": "/opt/arcgis/datapipelines/usr/logs",
+            "configure_autostart": true,
+            "system_properties": {}
+        }
+    },
+    "run_list": [
+        "recipe[arcgis-enterprise::system]",
+        "recipe[arcgis-data-pipelines::server]"
+    ]
+}

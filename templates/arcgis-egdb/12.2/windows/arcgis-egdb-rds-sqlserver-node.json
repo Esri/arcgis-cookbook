@@ -1,0 +1,13 @@
+{
+    "arcgis": {
+        "version": "12.2",
+        "egdb": {
+            "msodbcsql18_msi_path": "C:\\Software\\Archives\\msodbcsql18.msi",
+            "mssqlcmdlnutils_msi_path": "C:\\Software\\Archives\\MsSqlCmdLnUtils17.msi"
+        }
+    },
+    "run_list": [
+        "recipe[arcgis-egdb::sqlcmd]",
+        "recipe[arcgis-egdb::rds_ca_certificate]"
+    ]
+}

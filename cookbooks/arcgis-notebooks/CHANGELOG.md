@@ -2,6 +2,10 @@
 
 This file is used to list changes made in each version of the arcgis-notebooks cookbook.
 
+## 5.5.0
+
+- Added support for ArcGIS Notebook Server 12.2.
+
 ## 5.4.0
 
 - Added support for ArcGIS Notebook Server 12.1.

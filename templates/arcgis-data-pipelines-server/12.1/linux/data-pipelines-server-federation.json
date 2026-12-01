@@ -1,0 +1,20 @@
+{
+    "arcgis": {
+        "portal": {
+            "private_url": "https://portal.domain.com/portal",
+            "admin_username": "<portal_admin_username>",
+            "admin_password": "<portal_admin_password>",
+            "root_cert": "",
+            "root_cert_alias": "datapipelinesserver"
+        },
+        "data_pipelines_server": {
+            "web_context_url": "https://server.domain.com/datapipelines",
+            "private_url": "https://server.domain.com/datapipelines",
+            "admin_username": "<data_pipelines_server_admin_username>",
+            "admin_password": "<data_pipelines_server_admin_password>"
+        }
+    },
+    "run_list": [
+        "recipe[arcgis-data-pipelines::federation]"
+    ]
+}

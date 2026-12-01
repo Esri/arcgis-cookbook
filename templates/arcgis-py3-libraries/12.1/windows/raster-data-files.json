@@ -1,0 +1,20 @@
+{
+  "arcgis": {
+    "repository": {
+      "local_archives": "C:\\Software\\Archives",
+      "shared": false,
+      "server": {
+        "username": "<repository_username>",
+        "password": "<repository_password>"
+      },
+      "files": {
+        "ArcGIS_Raster_Data_Windows_121_200095.exe": {
+          "subfolder": "software/arcgis/12.1"
+        }
+      }
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-repository::files]"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "arcgis": {
+    "repository": {
+      "local_archives": "C:\\Software\\Archives",
+      "shared": false,
+      "files": {
+        "ArcGIS_Server_Deep_Learning_Libraries_Windows_122_202822.zip": {
+          "url": "https://links.esri.com/server-win-deep-learning-libraries/122"
+        }
+      }
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-repository::files]"
+  ]
+}

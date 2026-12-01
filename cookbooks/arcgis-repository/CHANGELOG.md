@@ -3,6 +3,11 @@ arcgis-repository cookbook CHANGELOG
 
 This file is used to list changes made in each version of the arcgis-repository cookbook.
 
+5.5.0
+-----
+
+- Added support for ArcGIS Enterprise 12.2.
+
 5.4.0
 -----
 

@@ -5,12 +5,15 @@ source 'https://supermarket.chef.io'
 metadata
 
 group :release do
+  cookbook 'arcgis-data-pipelines', path: '../arcgis-data-pipelines'
   cookbook 'arcgis-egdb', path: '../arcgis-egdb'
   cookbook 'arcgis-enterprise', path: '../arcgis-enterprise'
   cookbook 'arcgis-geoevent', path: '../arcgis-geoevent'
   cookbook 'arcgis-notebooks', path: '../arcgis-notebooks'
   cookbook 'arcgis-mission', path: '../arcgis-mission'
   cookbook 'arcgis-pro', path: '../arcgis-pro'
+  cookbook 'arcgis-py3-libraries', path: '../arcgis-py3-libraries'
+  cookbook 'arcgis-reality', path: '../arcgis-reality'
   cookbook 'arcgis-repository', path: '../arcgis-repository'
   cookbook 'arcgis-workflow-manager', path: '../arcgis-workflow-manager'
   cookbook 'arcgis-video', path: '../arcgis-video'

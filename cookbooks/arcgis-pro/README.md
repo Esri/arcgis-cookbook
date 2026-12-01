@@ -3,7 +3,7 @@ layout: default
 title: "arcgis-pro cookbook"
 category: cookbooks
 item: arcgis-pro
-version: 5.4.0
+version: 5.5.0
 latest: true
 ---
 
@@ -13,16 +13,11 @@ This cookbook installs and configures ArcGIS Pro.
 
 ## Supported ArcGIS Pro versions
 
-* 2.9
-* 3.0
-* 3.0.3
-* 3.1
-* 3.2
-* 3.3
 * 3.4
 * 3.5
 * 3.6
 * 3.7
+* 3.8
 
 ## Platforms
 
@@ -41,7 +36,7 @@ The following cookbooks are required:
 
 ## Attributes
 
-* `node['arcgis']['pro']['version']` = ArcGIS Pro version. Default version is `3.7`
+* `node['arcgis']['pro']['version']` = ArcGIS Pro version. Default version is `3.8`
 * `node['arcgis']['pro']['setup_archive']` = Path to ArcGIS Pro setup archive. Default value depends on the `node['arcgis']['pro']['version']` attribute value.
 * `node['arcgis']['pro']['setup']` = The location of the ArcGIS Pro setup msi. Default location is `C:\Temp\ArcGISPro\ArcGISPro.msi`.
 * `node['arcgis']['pro']['install_dir']` = ArcGIS Pro installation directory. Default installation directory is `%ProgramFiles%\ArcGIS\Pro`.
@@ -52,7 +47,6 @@ The following cookbooks are required:
 * `node['arcgis']['pro']['authorization_type']` = ArcGIS Pro authorization_type `<SINGLE_USE | CONCURRENT_USE | NAMED_USER>`. Default value is `NAMED_USER`.
 * `node['arcgis']['pro']['esri_license_host']` = Host name of ArcGIS License Manager. Default host name is `%COMPUTERNAME%`.
 * `node['arcgis']['pro']['authorization_file']` = ArcGIS Pro authorization file path.
-* `node['arcgis']['pro']['authorization_file_version']` = ArcGIS Pro authorization file version. Default version is `12.1`.
 * `node['arcgis']['pro']['lock_auth_settings']` = During a silent, per-machine installation of ArcGIS Pro, if the authorization type is defined, this attribute is set to true under HKEY_LOCAL_MACHINE\SOFTWARE\Esri\ArcGISPro\Licensing. When the lock_auth_settings attribute is set to true, the licensing settings in the registry apply to all ArcGIS Pro users on that machine; an individual user cannot make changes. To allow ArcGIS Pro users on the machine to define their own authorization settings through the ArcGIS Pro application, set lock_auth_settings to false. This property does not apply to a per-user installation. The default value is `false`.
 * `node['arcgis']['repository']['archives']` = Path to the folder with the ArcGIS Pro software setup archives. Default path is `%USERPROFILE%\Software\Esri`.
 * `node['arcgis']['repository']['patches']` = Path to the folder with hot fixes and patches for ArcGIS Pro software. The default path is `%USERPROFILE%\Software\Esri\Patches`.
@@ -75,9 +69,8 @@ Attributes used by the recipe:
 {
   "arcgis": {
     "pro": {
-      "version": "3.7",
-      "authorization_file_version": "12.1",
-      "setup": "C:\\ArcGIS\\ArcGIS Pro 3.7\\ArcGISPro\\ArcGISPro.msi",
+      "version": "3.8",
+      "setup": "C:\\ArcGIS\\ArcGIS Pro 3.8\\ArcGISPro\\ArcGISPro.msi",
       "allusers": 1,
       "authorization_type": "SINGLE_USE",
       "software_class": "Professional",  
@@ -101,8 +94,8 @@ Attributes used by the recipe:
 {
   "arcgis": {
     "pro": {
-     "version": "3.7",
-     "setup": "C:\\ArcGIS\\ArcGIS Pro 3.7\\ArcGISPro\\ArcGISPro.msi",
+     "version": "3.8",
+     "setup": "C:\\ArcGIS\\ArcGIS Pro 3.8\\ArcGISPro\\ArcGISPro.msi",
      "allusers": 1
     }
   },
@@ -157,7 +150,7 @@ Attributes used by the recipe:
 {
   "arcgis": {
     "pro": {
-      "version": "3.7"
+      "version": "3.8"
     }
   },
   "run_list":[

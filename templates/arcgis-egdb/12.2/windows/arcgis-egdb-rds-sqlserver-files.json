@@ -1,0 +1,22 @@
+{
+    "arcgis": {
+        "repository": {
+            "local_archives": "C:\\Software\\Archives",
+            "shared": false,
+            "server": {
+            },
+            "files": {
+                "msodbcsql18.msi": {
+                    "url": "https://download.microsoft.com/download/7bf9fad4-0f21-486d-a750-fc990ded5624/amd64/1033/msodbcsql.msi"
+                },
+                "MsSqlCmdLnUtils17.msi": {
+                    "url": "https://arcgisstore.s3.us-east-1.amazonaws.com/thirdparty/MsSqlCmdLnUtils17.msi"
+                }
+            }
+        }
+    },
+    "run_list": [
+        "recipe[arcgis-repository::fileserver]",
+        "recipe[arcgis-repository::files]"
+    ]
+}

@@ -87,13 +87,13 @@ module ArcGIS
       http.read_timeout = 600
       http.use_ssl = true
 
-      Chef::Log.debug("Request: #{request.method} #{uri.scheme}://#{uri.host}:#{uri.port}#{request.path}")
+      # Chef::Log.debug("Request: #{request.method} #{uri.scheme}://#{uri.host}:#{uri.port}#{request.path}")
 
-      Chef::Log.debug(request.body) unless request.body.nil?
+      # Chef::Log.debug(request.body) unless request.body.nil?
 
       response = http.request(request)
 
-      Chef::Log.debug("Response: #{response.code} #{response.body}")
+      # Chef::Log.debug("Response: #{response.code} #{response.body}")
 
       response
     end

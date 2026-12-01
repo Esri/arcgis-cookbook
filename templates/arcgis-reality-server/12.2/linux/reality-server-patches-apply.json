@@ -1,0 +1,26 @@
+{
+    "arcgis": {
+        "version": "12.2",
+        "run_as_user": "arcgis",
+        "repository": {
+            "patches": "/opt/software/archives/patches"
+        },
+        "server": {
+            "install_dir": "/opt",
+            "patches": [
+                "ArcGIS-122-S-*.tar",
+                "ArcGIS-122-S-*.tar.gz"
+            ]
+        },
+        "reality_server": {
+            "patches": [
+                "Reality_Server_Runtime_122-*.tar",
+                "Reality_Server_Runtime_122-*.tar.gz"
+            ]
+        }
+    },
+    "run_list": [
+        "recipe[arcgis-enterprise::install_patches]",
+        "recipe[arcgis-reality::install_patches]"
+    ]
+}

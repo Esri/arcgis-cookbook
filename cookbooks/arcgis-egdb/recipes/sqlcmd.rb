@@ -19,43 +19,6 @@
 
 case node['platform']
 when 'windows'
-  # Install Microsoft Visual C++ 2017 Redistributable (x64)
-  
-  directory ::File.dirname(node['arcgis']['egdb']['vc_redist_path']) do
-    recursive true
-    action :create
-  end
-
-  remote_file node['arcgis']['egdb']['vc_redist_path'] do
-    source node['arcgis']['egdb']['vc_redist_url']
-    not_if { ::File.exist?(node['arcgis']['egdb']['vc_redist_path']) }
-  end
-
-  windows_package 'Microsoft Visual C++ 2017 Redistributable (x64)' do
-    source node['arcgis']['egdb']['vc_redist_path']
-    installer_type :custom
-    options '/Q'
-    returns [0, 3010, 1638]
-  end
-
-  # Install MS SQL ODBC Driver 13
-
-  directory ::File.dirname(node['arcgis']['egdb']['msodbcsql13_msi_path']) do
-    recursive true
-    action :create
-  end
-
-  remote_file node['arcgis']['egdb']['msodbcsql13_msi_path'] do
-    source node['arcgis']['egdb']['msodbcsql13_msi_url']
-    not_if { ::File.exist?(node['arcgis']['egdb']['msodbcsql13_msi_path']) }
-  end
-
-  windows_package 'SQL ODBC Driver 13' do
-    source node['arcgis']['egdb']['msodbcsql13_msi_path']
-    options 'IACCEPTMSODBCSQLLICENSETERMS=YES'
-    returns [0, 3010, 1638]
-  end
-
   # Install MS SQL ODBC Driver 18
 
   directory ::File.dirname(node['arcgis']['egdb']['msodbcsql18_msi_path']) do

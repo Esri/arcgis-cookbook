@@ -1,0 +1,22 @@
+{
+  "arcgis": {
+    "version": "12.2",
+    "repository": {
+      "local_archives": "C:\\Software\\Archives",
+      "server": {
+        "s3bucket": "arcgisstore-us-east-1",
+        "region": "us-east-1",
+        "aws_access_key": "",
+        "aws_secret_access_key": ""
+      },
+      "files": {
+        "ArcGIS_Server_Deep_Learning_Libraries_Windows_122_202822.zip": {
+          "subfolder": "12.2/setups"
+        }
+      }
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-repository::s3files2]"
+  ]
+}

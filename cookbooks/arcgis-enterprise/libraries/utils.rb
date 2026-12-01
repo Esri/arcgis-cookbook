@@ -30,11 +30,11 @@ module Utils
   MAX_RETRIES = 100
   SLEEP_TIME = 10.0
 
-  def self.url_available?(url, redirects = 0)
+  def self.url_available?(url, redirects = 0, read_timeout = 600)
     uri = URI.parse(url)
 
     http = Net::HTTP.new(uri.host, uri.port)
-    http.read_timeout = 600
+    http.read_timeout = read_timeout
 
     if uri.scheme == 'https'
       http.use_ssl = true

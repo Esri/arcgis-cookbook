@@ -1,5 +1,5 @@
 #
-# Copyright 2022 Esri
+# Copyright 2022-2026 Esri
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -58,11 +58,7 @@ module ArcGIS
 
       Chef::Log.debug("Request: #{request.method} #{uri.scheme}://#{uri.host}:#{uri.port}#{request.path}")
 
-      Chef::Log.debug(request.body) unless request.body.nil?
-
       response = http.request(request)
-
-      Chef::Log.debug("Response: #{response.code} #{response.body}")
 
       response
     end

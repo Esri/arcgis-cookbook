@@ -1,0 +1,16 @@
+{
+  "arcgis": {
+    "repository": {
+      "local_archives": "/opt/software/archives",
+      "shared": false,
+      "files": {
+        "ArcGIS_Server_Deep_Learning_Libraries_Linux_121_200219.tar.gz": {
+          "url": "https://links.esri.com/server-linux-deep-learning-libraries/121"
+        }
+      }
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-repository::files]"
+  ]
+}

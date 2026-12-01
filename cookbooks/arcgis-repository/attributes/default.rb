@@ -2,7 +2,7 @@
 # Cookbook Name:: arcgis-repository
 # Attributes:: default
 #
-# Copyright 2023-2025 Esri
+# Copyright 2023-2026 Esri
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -37,8 +37,18 @@ default['arcgis']['repository'].tap do |repository|
   # Remote ArcGIS Software Repository attributes
   repository['server']['url'] = 'https://downloads.arcgis.com'
   repository['server']['token_service_url'] = 'https://www.arcgis.com/sharing/rest/generateToken'
-  repository['server']['username'] = nil
-  repository['server']['password'] = nil
+
+  if ENV['ARCGIS_ONLINE_USERNAME'].nil?
+    repository['server']['username'] = nil
+  else
+    repository['server']['username'] = ENV['ARCGIS_ONLINE_USERNAME']
+  end
+
+  if ENV['ARCGIS_ONLINE_PASSWORD'].nil?
+    repository['server']['password'] = nil
+  else
+    repository['server']['password'] = ENV['ARCGIS_ONLINE_PASSWORD']
+  end
 
   # ArcGIS Software Repository in S3 attributes
   repository['server']['region'] = 'us-east-1'

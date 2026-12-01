@@ -2,7 +2,7 @@
 # Cookbook Name:: arcgis-enterprise
 # Provider:: server
 #
-# Copyright 2015-2025 Esri
+# Copyright 2015-2026 Esri
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -133,7 +133,12 @@ action :uninstall do
 
     cmd = Mixlib::ShellOut.new("\"#{cmd}\" #{args}", {:timeout => 3600})
     cmd.run_command
-    cmd.error!
+    # Log  a warning if the exit code is 1641 (reboot required)
+    if cmd.exitstatus == 1641
+      Chef::Log.warn("Reboot required after uninstalling ArcGIS Server.")
+    else
+      cmd.error!
+    end
   else
     install_subdir = ::File.join(@new_resource.install_dir,
                                  node['arcgis']['server']['install_subdir'])

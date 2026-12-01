@@ -37,6 +37,8 @@ attribute :authorization_options, :kind_of => String, :default => ''
 attribute :product_code, :kind_of => String
 attribute :username, :kind_of => String
 attribute :password, :kind_of => String, :sensitive => true
+attribute :portal_username, :kind_of => String
+attribute :portal_password, :kind_of => String, :sensitive => true
 attribute :server_directories_root, :kind_of => String
 attribute :config_store_type, :kind_of => String
 attribute :config_store_connection_string, :kind_of => String
@@ -382,7 +384,13 @@ action :join_site do
   elsif admin_client.site_exist?
     Chef::Log.warn('The machine has already joined an ArcGIS Video Server site.')
   else
-    admin_client.join_site(@new_resource.primary_server_url)
+    if node['arcgis']['version'].to_f < 12.2
+      admin_client.join_site(@new_resource.primary_server_url)
+    else
+      admin_client.join_site_federated(@new_resource.primary_server_url,
+                                       @new_resource.portal_username,
+                                       @new_resource.portal_password)
+    end
   end
 end
 

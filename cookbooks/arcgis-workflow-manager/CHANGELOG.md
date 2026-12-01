@@ -2,6 +2,10 @@
 
 This file is used to list changes made in each version of the arcgis-workflow-manager cookbook.
 
+## 5.5.0
+
+- Added Support for ArcGIS Workflow Manager Server 12.2.
+
 ## 5.4.0
 
 - Added Support for ArcGIS Workflow Manager Server 12.1.

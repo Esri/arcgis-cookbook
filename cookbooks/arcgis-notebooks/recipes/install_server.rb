@@ -88,6 +88,10 @@ arcgis_notebooks_server 'Run postinstallation utility for standard images' do
   install_dir node['arcgis']['notebook_server']['install_dir']
   run_as_user node['arcgis']['run_as_user']
   docker_images node['arcgis']['notebook_server']['standard_images']
+  # Starting from ArcGIS Notebook Server 12.2, the post-installation utility requires 
+  # the PSA username and password to be provided, if invoked after the server site is created.
+  username node['arcgis']['notebook_server']['admin_username']
+  password node['arcgis']['notebook_server']['admin_password']
   action :post_install
 end
 
@@ -95,6 +99,8 @@ arcgis_notebooks_server 'Run postinstallation utility for advanced images' do
   install_dir node['arcgis']['notebook_server']['install_dir']
   run_as_user node['arcgis']['run_as_user']
   docker_images node['arcgis']['notebook_server']['advanced_images']
+  username node['arcgis']['notebook_server']['admin_username']
+  password node['arcgis']['notebook_server']['admin_password']  
   not_if { node['arcgis']['notebook_server']['advanced_images'].nil? }
   only_if { node['arcgis']['notebook_server']['license_level'] == 'advanced' }
   action :post_install

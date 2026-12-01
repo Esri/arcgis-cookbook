@@ -2,7 +2,7 @@
 # Cookbook Name:: arcgis-enterprise
 # Attributes:: default
 #
-# Copyright 2023-2025 Esri
+# Copyright 2023-2026 Esri
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -32,7 +32,7 @@ end
 default['arcgis']['run_as_msa'] = false
 default['arcgis']['run_as_user_auth_keys'] = nil
 
-default['arcgis']['version'] = '12.1'
+default['arcgis']['version'] = '12.2'
 
 default['arcgis']['cache_authorization_files'] = false
 default['arcgis']['configure_windows_firewall'] = false
