@@ -1,0 +1,12 @@
+{
+  "arcgis": {
+    "version": "12.2",
+    "data_pipelines_server": {
+      "admin_username": "<data_pipelines_server_admin_username>",
+      "admin_password": "<data_pipelines_server_admin_password>"
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-data-pipelines::unregister_server_wa]"
+  ]
+}

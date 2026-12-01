@@ -1,0 +1,11 @@
+{
+  "arcgis": {
+    "run_as_user": "arcgis",
+    "raster_data": {
+      "install_dir": "/opt"
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-py3-libraries::uninstall_raster_data]"
+  ]
+}

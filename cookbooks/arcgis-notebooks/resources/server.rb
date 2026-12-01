@@ -363,11 +363,15 @@ end
 action :post_install do
   if node['platform'] == 'windows'
     cmd = ::File.join(@new_resource.install_dir, 'tools', 'PostInstallUtility', 'PostInstallUtility.bat')
-    args = "-l \"#{@new_resource.docker_images}\""
+    if node['arcgis']['version'].to_f < 12.2 or @new_resource.password.nil? or @new_resource.password.empty?
+      args = "-l \"#{@new_resource.docker_images}\""
+    else
+      args = "-l \"#{@new_resource.docker_images}\" -u #{@new_resource.username} -p #{@new_resource.password}"
+    end
     env = { 'AGSNOTEBOOK' => @new_resource.install_dir + '\\' }
 
     cmd = Mixlib::ShellOut.new("\"#{cmd}\" #{args}", 
-          { :timeout => 3600, :environment => env })
+          { :timeout => 7200, :environment => env })
     cmd.run_command
 
     Chef::Log.debug('STDOUT < ' + cmd.stdout)
@@ -377,10 +381,14 @@ action :post_install do
   else
     install_dir = ::File.join(@new_resource.install_dir, node['arcgis']['notebook_server']['install_subdir'])
     cmd = ::File.join(install_dir, 'tools', 'postInstallUtility', 'PostInstallUtility.sh')
-    args = "-l #{@new_resource.docker_images}"
+    if node['arcgis']['version'].to_f < 12.2 or @new_resource.password.nil? or @new_resource.password.empty?
+      args = "-l #{@new_resource.docker_images}"
+    else
+      args = "-l #{@new_resource.docker_images} -u #{@new_resource.username} -p #{@new_resource.password}"
+    end
 
     cmd = Mixlib::ShellOut.new("su - #{@new_resource.run_as_user} -c \"#{cmd} #{args}\"",
-          { :timeout => 3600 })
+          { :timeout => 7200 })
     cmd.run_command
 
     Chef::Log.debug('STDOUT < ' + cmd.stdout)

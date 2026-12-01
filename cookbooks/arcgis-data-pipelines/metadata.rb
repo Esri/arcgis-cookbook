@@ -1,0 +1,31 @@
+name             'arcgis-data-pipelines'
+maintainer       'Esri'
+maintainer_email 'contracts@esri.com'
+license          'Apache-2.0'
+description      'Installs/Configures ArcGIS Data Pipelines Server'
+long_description 'Installs/Configures ArcGIS Data Pipelines Server'
+version          '5.5.0'
+chef_version     '>= 15.3', '< 19'
+
+depends          'arcgis-enterprise', '~> 5.5'
+depends          'arcgis-repository', '~> 5.5'
+supports         'ubuntu'
+supports         'redhat'
+supports         'centos'
+supports         'oracle'
+supports         'suse'
+supports         'windows'
+
+recipe 'arcgis-data-pipelines::default', 'Installs and configures ArcGIS Data Pipelines Server'
+recipe 'arcgis-data-pipelines::federation', 'Federates ArcGIS Data Pipelines Server with Portal for ArcGIS and enables DataPipelinesServer role'
+recipe 'arcgis-data-pipelines::fileserver', 'Configures shared directories for ArcGIS Data Pipelines Server on file server machine'
+recipe 'arcgis-data-pipelines::install_patches', 'Installs patches for ArcGIS Data Pipelines Server'
+recipe 'arcgis-data-pipelines::install_server', 'Installs ArcGIS Data Pipelines Server'
+recipe 'arcgis-data-pipelines::install_server_wa', 'Installs ArcGIS Web Adaptor for ArcGIS Data Pipelines Server'
+recipe 'arcgis-data-pipelines::uninstall_server', 'Uninstalls ArcGIS Data Pipelines Server'
+recipe 'arcgis-data-pipelines::uninstall_server_wa', 'Uninstalls ArcGIS Web Adaptor for ArcGIS Data Pipelines Server'
+recipe 'arcgis-data-pipelines::unregister_machine', 'Unregisters server machine from ArcGIS Data Pipelines Server site'
+recipe 'arcgis-data-pipelines::unregister_server_wa', 'Unregisters all ArcGIS Data Pipelines Server Web Adaptors'
+
+issues_url 'https://github.com/Esri/arcgis-cookbook/issues' if respond_to?(:issues_url)
+source_url 'https://github.com/Esri/arcgis-cookbook' if respond_to?(:source_url)

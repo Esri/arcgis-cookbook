@@ -3,6 +3,11 @@ arcgis-egdb cookbook CHANGELOG
 
 This file is used to list changes made in each version of the arcgis-egdb cookbook.
 
+2.5.0
+-----
+
+- Updated dependency on arcgis-enterprise cookbook to version 5.5.
+
 2.0.0
 -----
 

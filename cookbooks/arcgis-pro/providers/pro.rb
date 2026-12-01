@@ -2,7 +2,7 @@
 # Cookbook Name:: arcgis-pro
 # Provider:: pro
 #
-# Copyright 2015 Esri
+# Copyright 2015-2026 Esri
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -99,7 +99,7 @@ action :authorize do
       raise "File '#{@new_resource.authorization_file}' not found."
     end
 
-    args = "/LIF \"#{@new_resource.authorization_file}\" /S /VER \"#{@new_resource.authorization_file_version}\""
+    args = "/LIF \"#{@new_resource.authorization_file}\" /S"
 
     cmd = Mixlib::ShellOut.new("\"#{cmd}\" #{args}", { :timeout => 600 })
     cmd.run_command

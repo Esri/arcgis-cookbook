@@ -3,7 +3,7 @@ layout: default
 title: "arcgis-mission cookbook"
 category: cookbooks
 item: arcgis-mission
-version: 5.4.0
+version: 5.5.0
 latest: true
 ---
 
@@ -22,6 +22,7 @@ This cookbook installs and configures ArcGIS Mission Server.
 * 11.5
 * 12.0
 * 12.1
+* 12.2
 
 ## Supported ArcGIS software
 
@@ -77,7 +78,7 @@ The following cookbooks are required:
 * `node['arcgis']['mission_server']['admin_password']` = Primary ArcGIS Mission Server administrator password. Default value is `nil`.
 * `node['arcgis']['mission_server']['primary_server_url']` = The URL of the existing ArcGIS Mission Server site to join, in the format `https://missionserver.domain.com:20443/arcgis/admin`. Default URL `nil`.
 * `node['arcgis']['mission_server']['install_system_requirements']` = Enable system-level configuration for ArcGIS Mission Server. Default value is `true`.
-* `node['arcgis']['mission_server']['ports']` = Ports to open for ArcGIS Mission Servier in the Windows firewall. Default is `20443,20301,20160`.
+* `node['arcgis']['mission_server']['ports']` = Ports to open for ArcGIS Mission Server in the Windows firewall. Default is `20443,20301,20160`.
 * `node['arcgis']['mission_server']['system_properties']` = ArcGIS Mission Server system properties. Default value is `{}`.
 * `node['arcgis']['mission_server']['hostname']` = Host name or IP address of the ArcGIS Mission Server machine. Default value is  `''`.
 * `node['arcgis']['mission_server']['patches]` = File names of ArcGIS Mission Server patches to install. Default value is `[]`.
@@ -131,10 +132,10 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.0",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "mission_server": {
-            "setup_archive": "/opt/software/esri/ArcGIS_Mission_Server_Linux_120_197844.tar.gz",
+            "setup_archive": "/opt/software/esri/ArcGIS_Mission_Server_Linux_122_202885.tar.gz",
             "authorization_file": "/opt/software/esri/missionserver.prvc",
             "install_dir": "/home/arcgis",
             "server_directories_root": "/home/arcgis/mission/usr/directories",
@@ -158,14 +159,14 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.0",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "web_server": {
             "webapp_dir": "/opt/tomcat_arcgis/webapps"
         },
         "web_adaptor": {
             "install_dir": "/",
-            "setup_archive": "/opt/software/esri/ArcGIS_Web_Adaptor_Java_Linux_120_197824.tar.gz"
+            "setup_archive": "/opt/software/esri/ArcGIS_Web_Adaptor_Java_Linux_122_202881.tar.gz"
         },
         "mission_server": {
             "wa_name": "mission"
@@ -208,10 +209,10 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.0",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "mission_server": {
-            "setup_archive": "/opt/software/esri/ArcGIS_Mission_Server_Linux_120_197844.tar.gz",
+            "setup_archive": "/opt/software/esri/ArcGIS_Mission_Server_Linux_122_202885.tar.gz",
             "authorization_file": "/opt/software/esri/missionserver.prvc",
             "admin_username": "siteadmin",
             "admin_password": "<password>",
@@ -242,10 +243,10 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.0",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "mission_server": {
-            "setup_archive": "/opt/software/esri/ArcGIS_Mission_Server_Linux_120_197844.tar.gz",
+            "setup_archive": "/opt/software/esri/ArcGIS_Mission_Server_Linux_122_202885.tar.gz",
             "authorization_file": "/opt/software/esri/missionserver.prvc",
             "admin_username": "siteadmin",
             "admin_password": "<password>",
@@ -271,14 +272,14 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.0",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "web_server": {
             "webapp_dir": "/opt/tomcat_arcgis/webapps"
         },
         "web_adaptor": {
             "install_dir": "/",
-            "setup_archive": "/opt/software/esri/ArcGIS_Web_Adaptor_Java_Linux_120_197844.tar.gz"
+            "setup_archive": "/opt/software/esri/ArcGIS_Web_Adaptor_Java_Linux_122_202881.tar.gz"
         },
         "mission_server": {
             "url": "https://hostname:20443",
@@ -324,7 +325,7 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.0",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "web_server": {
             "webapp_dir": "/opt/tomcat_arcgis/webapps"

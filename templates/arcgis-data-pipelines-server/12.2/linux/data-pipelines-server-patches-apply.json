@@ -1,0 +1,17 @@
+{
+    "arcgis": {
+        "run_as_user": "arcgis",
+        "repository": {
+            "patches": "/opt/software/archives/patches"
+        },
+        "data_pipelines_server": {
+            "patches": [
+                "ArcGIS-122-DP-*.tar",
+                "ArcGIS-122-DP-*.tar.gz"
+            ]
+        }
+    },
+    "run_list": [
+        "recipe[arcgis-data-pipelines::install_patches]"
+    ]
+}

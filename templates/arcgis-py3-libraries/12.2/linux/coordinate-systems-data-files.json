@@ -1,0 +1,20 @@
+{
+  "arcgis": {
+    "repository": {
+      "local_archives": "/opt/software/archives",
+      "shared": false,
+      "server": {
+        "username": "<repository_username>",
+        "password": "<repository_password>"
+      },
+      "files": {
+        "ArcGIS_Coordinate_Systems_Data_Linux_122_202896.tar.gz": {
+          "subfolder": "software/arcgis/12.2"
+        }
+      }
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-repository::files]"
+  ]
+}

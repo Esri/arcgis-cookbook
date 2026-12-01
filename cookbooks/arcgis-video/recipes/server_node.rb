@@ -84,6 +84,8 @@ arcgis_video_server 'Join ArcGIS Video Server site' do
   server_url node['arcgis']['video_server']['url']
   username node['arcgis']['video_server']['admin_username']
   password node['arcgis']['video_server']['admin_password']
+  portal_username node['arcgis']['portal']['admin_username']
+  portal_password node['arcgis']['portal']['admin_password']
   primary_server_url node['arcgis']['video_server']['primary_server_url']
   retries 5
   retry_delay 30

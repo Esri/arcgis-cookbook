@@ -49,7 +49,7 @@ default['arcgis']['notebook_server'].tap do |notebook_server|
   notebook_server['install_samples_data'] = false
   
   notebook_server['install_docker'] = true
-  notebook_server['docker_version'] = '29.3.1'
+  notebook_server['docker_version'] = '29.6.0'
   notebook_server['docker_repository_url'] = 'https://download.docker.com'
   # Ignore the new snapshotter system and enable addition of iptables rules
   notebook_server['docker_daemon_json'] = '{"features": {"containerd-snapshotter": false},"iptables": true}'
@@ -116,6 +116,12 @@ default['arcgis']['notebook_server'].tap do |notebook_server|
     notebook_server['advanced_images'] = nil
 
     case node['arcgis']['version']
+    when '12.2'
+      notebook_server['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
+                                                     'ArcGIS_Notebook_Server_Windows_122_202779.exe').gsub('/', '\\')
+      notebook_server['standard_images'] = ::File.join(node['arcgis']['repository']['archives'],
+                                                       'ArcGIS_Notebook_Windows_Container_Image_122_202780.tar.gz').gsub('/', '\\')
+      notebook_server['product_code'] = '{E2F78117-5B53-425F-A3FD-DADE534E3D5A}'
     when '12.1'
       notebook_server['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
                                                      'ArcGIS_Notebook_Server_Windows_121_200174.exe').gsub('/', '\\')
@@ -185,6 +191,14 @@ default['arcgis']['notebook_server'].tap do |notebook_server|
     notebook_server['patches'] = []
 
     case node['arcgis']['version']
+    when '12.2'
+      notebook_server['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
+                                                     'ArcGIS_Notebook_Server_Linux_122_202886.tar.gz')
+      notebook_server['standard_images'] = ::File.join(node['arcgis']['repository']['archives'],
+                                                       'ArcGIS_Notebook_Docker_Standard_122_202887.tar.gz')
+      notebook_server['advanced_images'] = ::File.join(node['arcgis']['repository']['archives'],
+                                                       'ArcGIS_Notebook_Docker_Advanced_122_202888.tar.gz')
+      notebook_server['data_setup_archive'] = nil
     when '12.1'
       notebook_server['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
                                                      'ArcGIS_Notebook_Server_Linux_121_200216.tar.gz')

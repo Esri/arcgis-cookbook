@@ -3,7 +3,7 @@ layout: default
 title: "esri-tomcat cookbook"
 category: cookbooks
 item: esri-tomcat
-version: 0.4.0
+version: 0.5.0
 latest: true
 ---
 
@@ -36,7 +36,7 @@ The following cookbooks are required:
 
 ### General
 
-* `node['tomcat']['version']` = Tomcat version to install. Default is `10.1.41`.
+* `node['tomcat']['version']` = Tomcat version to install. Default is `10.1.59`.
 * `node['tomcat']['instance_name']` = Tomcat instance name. Default is `arcgis`.
 * `node['tomcat']['install_path']` = Tomcat installation directory. Default is `/opt/tomcat_INSTANCENAME_VERSION`.
 * `node['tomcat']['tarball_base_uri']` = The base URI to the apache mirror containing the tarballs. Default is `https://archive.apache.org/dist/tomcat/`.
@@ -62,9 +62,9 @@ The following cookbooks are required:
 
 ### OpenJDK
 
-* `node['java']['version']` = Major Java version. Default version is `17.0.15+6`.
-* `node['java']['tarball_uri']` = JDK tarball URI. Default URI is `https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.15%2B6/OpenJDK17U-jdk_x64_linux_hotspot_17.0.15_6.tar.gz`.
-* `node['java']['tarball_path']` = JDK tarball local path. Default path is `<file_cache_path>/OpenJDK17U-jdk_x64_linux_hotspot_17.0.15_6.tar.gz`.
+* `node['java']['version']` = Major Java version. Default version is `21.0.12.1+1`.
+* `node['java']['tarball_uri']` = JDK tarball URI. Default URI is `https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.12.1%2B1/OpenJDK21U-jdk_x64_linux_hotspot_21.0.12.1_1.tar.gz`.
+* `node['java']['tarball_path']` = JDK tarball local path. Default path is `<file_cache_path>/OpenJDK21U-jdk_x64_linux_hotspot_21.0.12.1_1.tar.gz`.
 * `node['java']['install_path']` = JDK installation path. Default path is `/opt`.
 
 ## Recipes
@@ -76,11 +76,11 @@ Configures the HTTPS listener in Apache Tomcat application server.
 ```JSON
 {
   "tomcat": {
-    "version" : "10.1.41",
+    "version" : "10.1.59",
     "instance_name" : "arcgis",
     "user": "tomcat_arcgis",
     "group": "tomcat_arcgis",
-    "install_path" : "/opt/tomcat_arcgis_10.1.41",
+    "install_path" : "/opt/tomcat_arcgis_10.1.59",
     "keystore_type" : "PKCS12",
     "keystore_file" : "/tomcat_arcgis/conf/resources/sslcerts/sslcert.pfx",
     "keystore_password": "<password>",
@@ -102,17 +102,17 @@ Installs Apache Tomcat and configures the HTTPS listener. If the `node['tomcat']
 ```JSON
 {
   "tomcat": {
-    "version" : "10.1.41",
+    "version" : "10.1.59",
     "instance_name" : "arcgis",
     "user": "tomcat_arcgis",
     "group": "tomcat_arcgis",
-    "install_path" : "/opt/tomcat_arcgis_10.1.41",
+    "install_path" : "/opt/tomcat_arcgis_10.1.59",
     "keystore_type" : "PKCS12",
     "keystore_file" : "/tomcat_arcgis/conf/resources/sslcerts/sslcert.pfx",
     "keystore_password": "<password>",
     "domain_name": "domain.com",
     "ssl_enabled_protocols" : "TLSv1.2",
-    "tarball_path": "/opt/software/archives/apache-tomcat-10.1.41.tar.gz",
+    "tarball_path": "/opt/software/archives/apache-tomcat-10.1.59.tar.gz",
     "verify_checksum": true,
     "forward_ports": true
   },
@@ -150,12 +150,12 @@ Installs Apache Tomcat application server.
 ```JSON
 {
   "tomcat": {
-    "version" : "10.1.41",
+    "version" : "10.1.59",
     "instance_name" : "arcgis",
     "user": "tomcat_arcgis",
     "group": "tomcat_arcgis",
-    "install_path" : "/opt/tomcat_arcgis_10.1.41",
-    "tarball_path": "/opt/software/archives/apache-tomcat-10.1.41.tar.gz",
+    "install_path" : "/opt/tomcat_arcgis_10.1.59",
+    "tarball_path": "/opt/software/archives/apache-tomcat-10.1.59.tar.gz",
     "verify_checksum": true
   },
   "run_list" : [
@@ -183,9 +183,9 @@ Installs OpenJDK for Apache Tomcat from a local or remote tarball.
 ```JSON
 {
   "java": {
-    "version": "17.0.15+6",
-    "tarball_uri": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.15%2B6/OpenJDK17U-jdk_x64_linux_hotspot_17.0.15_6.tar.gz",
-    "tarball_path": "/opt/software/archives/OpenJDK17U-jdk_x64_linux_hotspot_17.0.15_6.tar.gz",
+    "version": "21.0.12.1+1",
+    "tarball_uri": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.12.1%2B1/OpenJDK21U-jdk_x64_linux_hotspot_21.0.12.1_1.tar.gz",
+    "tarball_path": "/opt/software/archives/OpenJDK21U-jdk_x64_linux_hotspot_21.0.12.1_1.tar.gz",
     "install_path": "/opt"
   },
   "run_list": [

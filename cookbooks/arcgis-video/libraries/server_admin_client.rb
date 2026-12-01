@@ -201,6 +201,22 @@ module ArcGIS
       validate_response(response)
     end
 
+    def join_site_federated(primary_server_url, portal_username, portal_password)
+      request = Net::HTTP::Post.new(URI.parse(
+        @server_url + '/admin/joinSiteFederated').request_uri)
+
+      request.set_form_data('username' => @admin_username,
+                            'password' => @admin_password,
+                            'adminURL' => primary_server_url + '/admin',
+                            'portalUser' => portal_username,
+                            'portalPass' => portal_password,
+                            'f' => 'json')
+
+      response = send_request(request, @server_url, true)
+
+      validate_response(response)
+    end
+
     def generate_token()
       return @token if !@token.nil?
 

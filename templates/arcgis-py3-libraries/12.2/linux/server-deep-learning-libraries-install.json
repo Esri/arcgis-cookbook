@@ -1,0 +1,17 @@
+{
+  "arcgis": {
+    "version": "12.2",
+    "run_as_user": "arcgis",
+    "repository": {
+      "archives": "/opt/software/archives",
+      "setups": "/opt/software/setups"
+    },
+    "server": {
+      "install_dir": "/opt"
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-enterprise::system]",
+    "recipe[arcgis-py3-libraries::server_deep_learning]"
+  ]
+}

@@ -3,7 +3,7 @@ layout: default
 title: "arcgis-workflow-manager cookbook"
 category: cookbooks
 item: arcgis-workflow-manager
-version: 5.4.0
+version: 5.5.0
 latest: true
 ---
 
@@ -22,6 +22,7 @@ This cookbook installs and configures ArcGIS Workflow Manager Server.
 * 11.5
 * 12.0
 * 12.1
+* 12.2
 
 ## Supported ArcGIS software
 

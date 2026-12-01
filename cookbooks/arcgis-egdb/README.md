@@ -3,7 +3,7 @@ layout: default
 title: "arcgis-egdb cookbook"
 category: cookbooks
 item: arcgis-egdb
-version: 2.4.0
+version: 2.5.0
 latest: true
 ---
 
@@ -58,7 +58,7 @@ ArcPy does not support creating databases in Amazon RDS database servers. The co
 * `node['arcgis']['egdb']['db_username']` = Geodatabase username. Default username is `sde`.
 * `node['arcgis']['egdb']['db_password']` = Geodatabase user password. Default password is `node['arcgis']['egdb']['master_password']`.
 * `node['arcgis']['egdb']['postgresbin']` = Path to PostgreSQL client bin directory. Default path is `C:\Program Files\ArcGIS\DataStore\framework\runtime\pgsql\bin` on Windows and `/arcgis/datastore/framework/runtime/pgsql/bin` on Linux.
-* `node['arcgis']['egdb']['sqlcmdbin']` = Path to Microsoft SQL Server Client SDK ODBC Tools 17 Binn directory. Default path is `C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn` on Windows.
+* `node['arcgis']['egdb']['sqlcmdbin']` = Path to Microsoft SQL Server Client SDK ODBC Tools 17 Binn directory. Default path is `C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\180\Tools\Binn` on Windows.
 * `node['arcgis']['egdb']['connection_files_dir']` = Directory path for geodatabase connection files (.sde) created by the recipes. Default directory is `node['arcgis']['misc']['scripts_dir']/connection_files`.
 * `node['arcgis']['egdb']['data_items']` = Array with properties of geodatabases. Default value is as follows:
 
@@ -83,7 +83,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "server": {
       "install_dir": "C:\\Program Files\\ArcGIS\\Server",
       "private_url": "https://domain.com:6443/arcgis",
@@ -126,7 +126,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "run_as_user": "arcgis",
     "server": {
       "install_dir": "C:\\Program Files\\ArcGIS\\Server"
@@ -168,7 +168,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "server": {
       "install_dir": "C:\\Program Files\\ArcGIS\\Server"
     },
@@ -177,7 +177,7 @@ Attributes used by the recipe:
     },
     "egdb": {
       "endpoint": "xxx.cluster-yyy.us-east-2.rds.amazonaws.com",
-      "keycodes": "C:\\Program Files\\ESRI\\License12.0\\sysgen\\keycodes",
+      "keycodes": "C:\\Program Files\\ESRI\\License12.2\\sysgen\\keycodes",
       "master_username": "EsriRDSAdmin",
       "master_password": "changeit",
       "db_password": "changeit",
@@ -191,6 +191,19 @@ Attributes used by the recipe:
     }
   },
   "run_list": [
+    "recipe[arcgis-egdb::egdb_sqlserver]"
+  ]
+}
+```
+
+### rds_ca_certificate
+
+Imports Amazon RDS root CA certificates from the AWS Region returned by EC2 instance metadata. The recipe selects the appropriate certificate endpoint for commercial AWS and AWS GovCloud (US) Regions. This Windows-only recipe requires access to IMDSv2 and installs the certificates in the Local Machine Trusted Root Certification Authorities store. Include it before `egdb_sqlserver` when TLS certificate validation is required for Amazon RDS for SQL Server.
+
+```JSON
+{
+  "run_list": [
+    "recipe[arcgis-egdb::rds_ca_certificate]",
     "recipe[arcgis-egdb::egdb_sqlserver]"
   ]
 }

@@ -21,7 +21,7 @@ include_attribute 'arcgis-repository'
 default['arcgis']['pro'].tap do |pro|
   case node['platform']
   when 'windows'
-    pro['version'] = '3.7'
+    pro['version'] = '3.8'
 
     pro['setup'] = ::File.join(node['arcgis']['repository']['setups'],
                                'ArcGIS Pro ' + node['arcgis']['pro']['version'],
@@ -46,6 +46,10 @@ default['arcgis']['pro'].tap do |pro|
     default['ms_dotnet']['version'] = '10.0.2'
 
     case node['arcgis']['pro']['version']
+    when '3.8'
+      pro['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
+                                         'ArcGISPro_38_202506.exe').gsub('/', '\\')
+      pro['product_code'] = '{99FA33F5-A747-442F-9D27-AF352BFDC57B}'
     when '3.7'
       pro['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
                                          'ArcGISPro_37_199633.exe').gsub('/', '\\')
@@ -62,35 +66,9 @@ default['arcgis']['pro'].tap do |pro|
       pro['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
                                          'ArcGISPro_34_192912.exe').gsub('/', '\\')
       pro['product_code'] = '{F6FDD729-EC3F-4361-A98E-B592EEF0D445}' 
-    when '3.3'
-      pro['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
-                                         'ArcGISPro_33_190016.exe').gsub('/', '\\')
-      pro['product_code'] = '{B43BC6C2-05D2-460B-AEE4-D15A9CA7B55E}' 
-    when '3.2'
-      pro['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
-                                         'ArcGISPro_32_188049.exe').gsub('/', '\\')
-      pro['product_code'] = '{76DFAD3E-96C5-4544-A6B4-3774DBF88B4E}' 
-    when '3.1'
-      pro['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
-                                         'ArcGISPro_31_184994.exe').gsub('/', '\\')
-      pro['product_code'] = '{A61AD307-865F-429F-B2A3-5618BD333F7E}' 
-    when '3.0.3'
-      pro['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
-                                         'ArcGISPro_303_184244.exe').gsub('/', '\\')
-      pro['product_code'] = '{690B606E-8A38-4CB9-B088-241F60A86072}' 
-    when '3.0'
-      pro['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
-                                         'ArcGISPro_30_182209.exe').gsub('/', '\\')
-      pro['product_code'] = '{FE78CD1B-4B17-4634-BBF7-3A597FFFAA69}' 
-    when '2.9'
-      pro['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
-                                         'ArcGISPro_29_179927.exe').gsub('/', '\\')
-      pro['product_code'] = '{AD53732E-507C-4A7F-B451-BE7EA01D0832}'
     else
       Chef::Log.warn 'Unsupported ArcGIS Pro version'
     end
-
-    pro['authorization_file_version'] = '12.1'
 
     case node['ms_dotnet']['version']
     when '10.0.2'

@@ -2,7 +2,7 @@
 # Cookbook Name:: esri-tomcat
 # Attributes:: default
 #
-# Copyright 2024 Esri
+# Copyright 2024-2026 Esri
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -16,7 +16,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-default['tomcat']['version'] = '10.1.41'
+default['tomcat']['version'] = '10.1.59'
 
 default['tomcat']['instance_name'] = 'arcgis'
 default['tomcat']['install_path'] = '/opt/tomcat_' + node['tomcat']['instance_name'] + '_' + node['tomcat']['version']
@@ -46,7 +46,7 @@ default['tomcat']['verify_checksum'] = true
 default['tomcat']['forward_ports'] = true
 default['tomcat']['firewalld']['init_cmd'] = 'firewall-cmd --zone=public --permanent --add-port=0-65535/tcp'
 
-default['java']['version'] = '17.0.15+6'
-default['java']['tarball_uri'] = 'https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.15%2B6/OpenJDK17U-jdk_x64_linux_hotspot_17.0.15_6.tar.gz'
-default['java']['tarball_path'] = "#{Chef::Config['file_cache_path']}/OpenJDK17U-jdk_x64_linux_hotspot_17.0.15_6.tar.gz"
+default['java']['version'] = 'jdk-21.0.12.1+1'
+default['java']['tarball_uri'] = 'https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.12.1%2B1/OpenJDK21U-jdk_x64_linux_hotspot_21.0.12.1_1.tar.gz'
+default['java']['tarball_path'] = "#{Chef::Config['file_cache_path']}/OpenJDK21U-jdk_x64_linux_hotspot_21.0.12.1_1.tar.gz"
 default['java']['install_path'] = '/opt'

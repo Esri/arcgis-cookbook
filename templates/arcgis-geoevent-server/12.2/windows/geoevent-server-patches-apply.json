@@ -1,0 +1,24 @@
+{
+    "arcgis": {
+        "version": "12.2",
+        "run_as_user": "arcgis",
+        "repository": {
+            "patches": "C:\\Software\\Archives\\Patches"
+        },
+        "server": {
+            "install_dir": "C:\\Program Files\\ArcGIS\\Server",
+            "patches": [
+                "ArcGIS-122-S-*.msp"
+            ]
+        },        
+        "geoevent": {
+            "patches": [
+                "GeoEvent_12_2_*.msp"
+            ]
+        }
+    },
+    "run_list": [
+        "recipe[arcgis-enterprise::install_patches]",
+        "recipe[arcgis-geoevent::install_patches]"
+    ]
+}

@@ -2,7 +2,7 @@
 # Cookbook Name:: arcgis-enterprise
 # Provider:: portal
 #
-# Copyright 2015-2025 Esri
+# Copyright 2015-2026 Esri
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -134,7 +134,12 @@ action :uninstall do
 
     cmd = Mixlib::ShellOut.new("\"#{cmd}\" #{args}", {:timeout => 10800})
     cmd.run_command
-    cmd.error!
+    # Log  a warning if the exit code is 1641 (reboot required)
+    if cmd.exitstatus == 1641
+      Chef::Log.warn("Reboot required after uninstalling Portal for ArcGIS.")
+    else
+      cmd.error!
+    end
   else
     install_subdir = ::File.join(@new_resource.install_dir,
                                  node['arcgis']['portal']['install_subdir'])
@@ -286,8 +291,9 @@ action :create_site do
                                           @new_resource.enable_debug)
     Chef::Log.info('Wait until portal restarted after upgrade.')
 
-    1800.times do
-      break if !Utils.url_available?(@new_resource.portal_url + '/portaladmin')
+    # Wait for Portal to become unavailable after complete_upgrade.
+    loop do
+      break if !Utils.url_available?(@new_resource.portal_url + '/portaladmin', 0, 10)
       sleep(1.0)
     end
   end
@@ -295,6 +301,8 @@ action :create_site do
   portal_admin_client.wait_until_available
 
   if portal_admin_client.site_exist? && portal_admin_client.post_upgrade_required? 
+    Chef::Log.info('Portal site post upgrade...')
+    
     begin
       portal_admin_client.post_upgrade()
     rescue Exception => e
@@ -313,11 +321,7 @@ action :create_site do
     rescue Exception => e
       Chef::Log.error 'Living Atlas upgrade failed. ' + e.message
     end
-  end
-
-  portal_admin_client.wait_until_available
-
-  if portal_admin_client.site_exist?
+  elsif portal_admin_client.site_exist?
     Chef::Log.info('Portal site already exists.')
   else
     Chef::Log.info('Creating portal site...')

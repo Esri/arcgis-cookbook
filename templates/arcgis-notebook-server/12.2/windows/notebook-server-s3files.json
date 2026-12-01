@@ -1,0 +1,25 @@
+{
+    "arcgis": {
+        "version": "12.2",
+        "repository": {
+            "local_archives": "C:\\Software\\Archives",
+            "server": {
+                "s3bucket": "arcgisstore-us-east-1",
+                "region": "us-east-1",
+                "aws_access_key": "",
+                "aws_secret_access_key": ""
+            },
+            "files": {
+                "ArcGIS_Notebook_Windows_Container_Image_122_202780.tar.gz": {
+                    "subfolder": "12.2/setups"
+                },
+                "ArcGIS_Notebook_Server_Windows_122_202779.exe": {
+                    "subfolder": "12.2/setups"
+                }
+            }
+        }
+    },
+    "run_list": [
+        "recipe[arcgis-repository::s3files2]"
+    ]
+}

@@ -1,0 +1,31 @@
+{
+    "arcgis": {
+        "version": "12.1",
+        "run_as_user": "arcgis",
+        "run_as_password": "<run_as_password>",
+        "configure_windows_firewall": true,
+        "repository": {
+            "archives": "C:\\Software\\Archives",
+            "setups": "C:\\Software\\Setups"
+        },
+        "data_pipelines_server": {
+            "install_dir": "C:\\Program Files\\ArcGIS\\DataPipelines",
+            "install_system_requirements": true,
+            "authorization_file": "C:\\Software\\AuthorizationFiles\\12.1\\DataPipelinesServer.prvc",
+            "admin_username": "<data_pipelines_server_admin_username>",
+            "admin_password": "<data_pipelines_server_admin_password>",
+            "directories_root": "\\\\FILESERVER\\arcgisdatapipelinesserver",
+            "config_store_type": "FILESYSTEM",
+            "config_store_connection_string": "\\\\FILESERVER\\arcgisdatapipelinesserver\\config-store",
+            "log_level": "WARNING",
+            "log_dir": "C:\\arcgisdatapipelinesserver\\logs",
+            "configure_autostart": true,
+            "system_properties": {}
+        }
+    },
+    "run_list": [
+        "recipe[arcgis-enterprise::system]",
+        "recipe[arcgis-enterprise::disable_loopback_check]",
+        "recipe[arcgis-data-pipelines::server]"
+    ]
+}

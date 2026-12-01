@@ -3,7 +3,7 @@ layout: default
 title: "arcgis-enterprise cookbook"
 category: cookbooks
 item: arcgis-enterprise
-version: 5.4.0
+version: 5.5.0
 latest: true
 ---
 
@@ -22,6 +22,7 @@ This cookbook installs and configures ArcGIS Enterprise components.
 * 11.5
 * 12.0
 * 12.1
+* 12.2
 
 ## Supported ArcGIS Software
 
@@ -69,7 +70,7 @@ The following cookbooks are required:
 
 ### General
 
-* `node['arcgis']['version']` = ArcGIS version. Default value is `12.0`.
+* `node['arcgis']['version']` = ArcGIS version. Default value is `12.2`.
 * `node['arcgis']['run_as_user']` = User account used to run ArcGIS Server, Portal for ArcGIS, and ArcGIS Data Store. Default account name is `arcgis`.
 * `node['arcgis']['run_as_group']` = Name of user group used to run ArcGIS Server, Portal for ArcGIS, and ArcGIS Data Store. Default group name is `arcgis`.
 * `node['arcgis']['run_as_uid']` = Numeric identifier of user account used to run ArcGIS Server, Portal for ArcGIS, and ArcGIS Data Store. Default user identifier is `1100`.
@@ -169,7 +170,7 @@ Portal for ArcGIS, and ArcGIS Data Store. Default value is `nil`.
 * `node['arcgis']['web_adaptor']['reindex_portal_content']` = If set to `true`, Web Adaptor registration reindexes Portal for ArcGIS content. Default value is `true`.
 * `node['arcgis']['web_adaptor']['patches]` = File names of ArcGIS Web Adaptor patches to install. Default value is `[]`.
 * `node['arcgis']['web_adaptor']['install_system_requirements']` = If set to true, the required third-party packages are installed on the machine before running the ArcGIS Web Adaptor setup. Default value is `true`.
-* `node['arcgis']['web_adaptor']['dotnet_setup_path']` = Path to ASP.NET Core Runtime Hosting Bundle setup. Default path is `<ArcGIS software setups folder>\dotnet-hosting-10.0.1-win.exe`.
+* `node['arcgis']['web_adaptor']['dotnet_setup_path']` = Path to ASP.NET Core Runtime Hosting Bundle setup. Default path is `<ArcGIS software setups folder>\dotnet-hosting-10.0.8-win.exe`.
 * `node['arcgis']['web_adaptor']['web_deploy_setup_path']` = Path to Web Deploy setup. Default path is `<ArcGIS software setups folder>\WebDeploy_amd64_en-US.msi`.
 * `node['arcgis']['web_adaptor']['war_file']` = ArcGIS Web Adaptor WAR file to deploy (arcgis.war | arcgis_tomcat10.war). Default value is `arcgis.war`.
 
@@ -198,7 +199,7 @@ Portal for ArcGIS, and ArcGIS Data Store. Default value is `nil`.
 * `node['arcgis']['portal']['data_dir']` = Data directory path used by the Portal for ArcGIS setup. The path must be a local directory, not a shared network directory. Default path on Windows is `C:\arcgisportal`; on Linux, it is `/arcgis/portal/usr/arcgisportal/`.
 * `node['arcgis']['portal']['content_dir']` = Portal for ArcGIS content directory. Default directory is `C:\arcgisportal\content` on Windows and `/arcgis/portal/usr/arcgisportal/content` on Linux.
 * `node['arcgis']['portal']['authorization_file']` = Portal for ArcGIS authorization file path. Default location and file name is `''`.
-* `node['arcgis']['portal']['authorization_file_version']` = Portal for ArcGIS authorization file version. Default value is `12.0`.
+* `node['arcgis']['portal']['authorization_file_version']` = Portal for ArcGIS authorization file version. Default value is `12.2`.
 * `node['arcgis']['portal']['user_license_type_id']` = Portal for ArcGIS administrator user license type Id.
 * `node['arcgis']['portal']['keystore_file']` = Path to PKSC12 keystore file (.pfx) with SSL certificate for Portal for ArcGIS. Default value is `nil`.
 * `node['arcgis']['portal']['keystore_password']` = Keystore file password for Portal for ArcGIS. Default value is `nil`.
@@ -286,7 +287,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "clean_install_dirs": false,
     "server": {
       "install_dir": "C:\\Program Files\\ArcGIS\\Server",
@@ -396,7 +397,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "run_as_user": "arcgis",
     "run_as_password": "<password>",
     "configure_windows_firewall": false,
@@ -406,7 +407,7 @@ Attributes used by the recipe:
       "admin_password": "<password>"
     },
     "data_store": {
-      "setup": "C:\\ArcGIS\\12.0\\Setups\\DataStore\\Setup.exe",
+      "setup": "C:\\ArcGIS\\12.2\\Setups\\DataStore\\Setup.exe",
       "install_system_requirements":  true,
       "configure_autostart": true,
       "install_dir": "C:\\Program Files\\ArcGIS\\DataStore",
@@ -505,7 +506,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "server": {
       "private_url": "https://domain.com:6443/arcgis",
       "web_context_url": "https://domain.com/server",
@@ -536,7 +537,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "server": {
       "private_url": "https://domain.com:6443/arcgis",
       "web_context_url": "https://domain.com/server",
@@ -567,7 +568,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "server": {
       "private_url": "https://domain.com:6443/arcgis",
       "web_context_url": "https://domain.com/server",
@@ -596,25 +597,25 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "run_as_user": "arcgis",
     "run_as_password": "<password>",
     "server": {
-      "setup": "C:\\ArcGIS\\12.0\\Setups\\Server\\Setup.exe",
+      "setup": "C:\\ArcGIS\\12.2\\Setups\\Server\\Setup.exe",
       "install_dir": "C:\\Program Files\\ArcGIS\\Server",
       "wa_name": "server"
     },
     "portal": {
-      "setup": "C:\\ArcGIS\\12.0\\Setups\\Portal\\Setup.exe",
+      "setup": "C:\\ArcGIS\\12.2\\Setups\\Portal\\Setup.exe",
       "install_dir": "C:\\Program Files\\ArcGIS\\Portal",
       "wa_name": "portal"
     },
     "data_store": {
-      "setup": "C:\\ArcGIS\\12.0\\Setups\\DataStore\\Setup.exe",
+      "setup": "C:\\ArcGIS\\12.2\\Setups\\DataStore\\Setup.exe",
       "install_dir": "C:\\Program Files\\ArcGIS\\DataStore"
     },
     "web_adaptor": {
-      "setup": "C:\\ArcGIS\\12.0\\Setups\\WebAdaptorIIS\\Setup.exe",
+      "setup": "C:\\ArcGIS\\12.2\\Setups\\WebAdaptorIIS\\Setup.exe",
       "install_dir": ""
     },
     "python": {
@@ -636,7 +637,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "server": {
       "install_dir": "C:\\Program Files\\ArcGIS\\Server",
       "wa_name": "server"
@@ -668,18 +669,18 @@ Attributes used by the recipe:
 {
   "arcgis": {
     "server": {
-      "setup": "C:\\ArcGIS\\12.0\\Setups\\Server\\Setup.exe",
-      "authorization_file": "C:\\ArcGIS\\12.0\\Authorization_Files\\Server.prvc"
+      "setup": "C:\\ArcGIS\\12.2\\Setups\\Server\\Setup.exe",
+      "authorization_file": "C:\\ArcGIS\\12.2\\Authorization_Files\\Server.prvc"
     },
     "portal": {
-      "setup": "C:\\ArcGIS\\12.0\\Setups\\Portal\\Setup.exe",
-      "authorization_file": "C:\\ArcGIS\\12.0\\Authorization_Files\\Portal.json"
+      "setup": "C:\\ArcGIS\\12.2\\Setups\\Portal\\Setup.exe",
+      "authorization_file": "C:\\ArcGIS\\12.2\\Authorization_Files\\Portal.json"
     },
     "data_store": {
-      "setup": "C:\\ArcGIS\\12.0\\Setups\\DataStore\\SetupFile\\Setup.exe"
+      "setup": "C:\\ArcGIS\\12.2\\Setups\\DataStore\\SetupFile\\Setup.exe"
     },
     "web_adaptor": {
-      "setup": "C:\\ArcGIS\\12.0\\Setups\\WebAdaptorIIS\\Setup.exe"
+      "setup": "C:\\ArcGIS\\12.2\\Setups\\WebAdaptorIIS\\Setup.exe"
     }
   },
   "run_list": [
@@ -728,7 +729,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "run_as_user": "arcgis", 
     "run_as_password": "<password>",
     "fileserver": {
@@ -788,11 +789,11 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "run_as_user": "arcgis",
     "run_as_password": "<password>",
     "data_store": {
-      "setup": "C:\\Users\\Administrator\\Documents\\ArcGIS 12.0\\ArcGISDataStore\\Setup.exe",
+      "setup": "C:\\Users\\Administrator\\Documents\\ArcGIS 12.2\\ArcGISDataStore\\Setup.exe",
       "install_dir": "C:\\Program Files\\ArcGIS\\DataStore",
       "data_dir": "C:\\arcgisdatastore",
       "backup_dir": "C:\\arcgisdatastore\\backup",      
@@ -815,11 +816,11 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "run_as_user": "arcgis",
     "run_as_password": "<password>",
     "portal": {
-      "setup": "C:\\Users\\Administrator\\Documents\\ArcGIS 12.0\\PortalForArcGIS\\Setup.exe",
+      "setup": "C:\\Users\\Administrator\\Documents\\ArcGIS 12.2\\PortalForArcGIS\\Setup.exe",
       "install_dir": "C:\\Program Files\\ArcGIS\\Portal",
       "install_system_requirements":  true,
       "configure_autostart": true,
@@ -841,9 +842,9 @@ Attributes used by the recipe on Windows:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "web_adaptor": {
-      "setup": "C:\\Users\\Administrator\\Documents\\ArcGIS 12.0\\WebAdaptorIIS\\Setup.exe",
+      "setup": "C:\\Users\\Administrator\\Documents\\ArcGIS 12.2\\WebAdaptorIIS\\Setup.exe",
       "install_dir": "",
       "install_system_requirements": true
     },
@@ -866,11 +867,11 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "run_as_user": "arcgis",
     "run_as_password": "<password>",
     "server": {
-      "setup": "C:\\Users\\Administrator\\Documents\\ArcGIS 12.0\\ArcGISServer\\Setup.exe",
+      "setup": "C:\\Users\\Administrator\\Documents\\ArcGIS 12.2\\ArcGISServer\\Setup.exe",
       "install_dir": "C:\\Program Files\\ArcGIS\\Server",
       "install_system_requirements": true,
       "configure_autostart": true
@@ -894,9 +895,9 @@ Attributes used by the recipe on Windows:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "web_adaptor": {
-      "setup": "C:\\Users\\Administrator\\Documents\\ArcGIS 12.0\\WebAdaptorIIS\\Setup.exe",
+      "setup": "C:\\Users\\Administrator\\Documents\\ArcGIS 12.2\\WebAdaptorIIS\\Setup.exe",
       "install_dir": ""
     },
     "server": {
@@ -918,18 +919,18 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "server": {
-      "lp-setup": "C:\\ArcGIS\\12.0\\Setups\\Server\\Japanese\\setup.msi"
+      "lp-setup": "C:\\ArcGIS\\12.2\\Setups\\Server\\Japanese\\setup.msi"
     },
     "portal": {
-      "lp-setup": "C:\\ArcGIS\\12.0\\Setups\\Portal\\Japanese\\setup.msi"
+      "lp-setup": "C:\\ArcGIS\\12.2\\Setups\\Portal\\Japanese\\setup.msi"
     },
     "data_store": {
-      "lp-setup": "C:\\ArcGIS\\12.0\\Setups\\DataStore\\Japanese\\setup.msi"
+      "lp-setup": "C:\\ArcGIS\\12.2\\Setups\\DataStore\\Japanese\\setup.msi"
     },
     "web_adaptor": {
-      "lp-setup": "C:\\ArcGIS\\12.0\\Setups\\WebAdaptorIIS\\Japanese\\setup.msi"
+      "lp-setup": "C:\\ArcGIS\\12.2\\Setups\\WebAdaptorIIS\\Japanese\\setup.msi"
     }
   },
   "run_list": [
@@ -982,18 +983,18 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "run_as_user": "arcgis",
     "run_as_password": "<run_as_password>",
     "cache_authorization_files": false,
     "configure_windows_firewall": false,
     "portal": {
       "domain_name": "portal.domain.com",
-      "setup": "C:\\ArcGIS\\12.0\\Setups\\Portal\\Setup.exe",
+      "setup": "C:\\ArcGIS\\12.2\\Setups\\Portal\\Setup.exe",
       "install_dir": "C:\\Program Files\\ArcGIS\\Portal",
-      "authorization_file": "C:\\ArcGIS\\12.0\\Authorization_Files\\portal.json",
+      "authorization_file": "C:\\ArcGIS\\12.2\\Authorization_Files\\portal.json",
       "user_license_type_id" : "creatorUT",
-      "authorization_file_version": "12.0",
+      "authorization_file_version": "12.2",
       "install_system_requirements":  true,
       "configure_autostart": true,
       "data_dir": "C:\\arcgisportal",
@@ -1130,16 +1131,16 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "run_as_user": "arcgis",
     "run_as_password": "<password>",
     "cache_authorization_files": false,
     "configure_windows_firewall": false,
     "portal": {
-      "setup": "C:\\ArcGIS\\12.0\\Setups\\Portal\\Setup.exe",
+      "setup": "C:\\ArcGIS\\12.2\\Setups\\Portal\\Setup.exe",
       "install_dir": "C:\\Program Files\\ArcGIS\\Portal",
-      "authorization_file": "C:\\ArcGIS\\12.0\\Authorization_Files\\Portal.prvc",
-      "authorization_file_version": "12.0",
+      "authorization_file": "C:\\ArcGIS\\12.2\\Authorization_Files\\Portal.prvc",
+      "authorization_file_version": "12.2",
       "install_system_requirements":  true,
       "configure_autostart": true,
       "data_dir": "C:\\arcgisportal",
@@ -1167,9 +1168,9 @@ Attributes used by the recipe on Windows:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "web_adaptor": {
-      "setup": "C:\\ArcGIS\\12.0\\Setups\\WebAdaptorIIS\\Setup.exe",
+      "setup": "C:\\ArcGIS\\12.2\\Setups\\WebAdaptorIIS\\Setup.exe",
       "install_dir": "",
       "install_system_requirements": true
     },
@@ -1192,12 +1193,12 @@ Attributes used by the recipe on Linux:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "web_server": {
       "webapp_dir": "/opt/tomcat_arcgis/webapps"
     },
     "web_adaptor":{
-      "setup": "/arcgis/12.0/WebAdaptor/CD_Linux/Setup",
+      "setup": "/arcgis/12.2/WebAdaptor/CD_Linux/Setup",
       "install_dir": "/",
       "install_system_requirements": true
     },
@@ -1236,16 +1237,16 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "run_as_user": "arcgis",
     "run_as_password": "<password>",
     "cache_authorization_files": false,
     "configure_windows_firewall": false,
     "server": {
-      "setup": "C:\\ArcGIS\\10.5\\Setups\\Server\\Setup.exe",
+      "setup": "C:\\ArcGIS\\12.2\\Setups\\Server\\Setup.exe",
       "install_dir": "C:\\Program Files\\ArcGIS\\Server",
-      "authorization_file": "C:\\ArcGIS\\12.0\\Authorization_Files\\Server.prvc",
-      "authorization_file_version": "12.0",
+      "authorization_file": "C:\\ArcGIS\\12.2\\Authorization_Files\\Server.prvc",
+      "authorization_file_version": "12.2",
       "install_system_requirements":  true,
       "configure_autostart": true,
       "directories_root": "C:\\arcgisserver",
@@ -1315,16 +1316,16 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "run_as_user": "arcgis",
     "run_as_password": "<password>",
     "cache_authorization_files": false,
     "configure_windows_firewall": false,
     "server": {
-      "setup": "C:\\ArcGIS\\12.0\\Setups\\Server\\Setup.exe",
+      "setup": "C:\\ArcGIS\\12.2\\Setups\\Server\\Setup.exe",
       "install_dir": "C:\\Program Files\\ArcGIS\\Server",
-      "authorization_file": "C:\\ArcGIS\\12.0\\Authorization_Files\\Server.prvc",
-      "authorization_file_version": "12.0",
+      "authorization_file": "C:\\ArcGIS\\12.2\\Authorization_Files\\Server.prvc",
+      "authorization_file_version": "12.2",
       "install_system_requirements":  true,
       "configure_autostart": true,
       "directories_root": "C:\\arcgisserver",
@@ -1394,9 +1395,9 @@ Attributes used by the recipe on Windows:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "web_adaptor": {
-      "setup": "C:\\ArcGIS\\12.0\\Setups\\WebAdaptorIIS\\Setup.exe",
+      "setup": "C:\\ArcGIS\\12.2\\Setups\\WebAdaptorIIS\\Setup.exe",
       "install_dir": "",
       "install_system_requirements": true,
       "admin_access": true
@@ -1420,12 +1421,12 @@ Attributes used by the recipe on Linux:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "web_server": {
       "webapp_dir": "/opt/tomcat_arcgis/webapps"
     },
     "web_adaptor":{
-      "setup": "/arcgis/12.0/WebAdaptor/CD_Linux/Setup",
+      "setup": "/arcgis/12.2/WebAdaptor/CD_Linux/Setup",
       "install_dir": "/",
       "install_system_requirements": true,
       "admin_access": true
@@ -1673,7 +1674,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "data_store": {
       "install_dir": "C:\\Program Files\\ArcGIS\\DataStore"
     }
@@ -1693,7 +1694,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "portal": {
       "install_dir": "C:\\Program Files\\ArcGIS\\Portal"
     }
@@ -1713,7 +1714,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "server": {
       "install_dir": "C:\\Program Files\\ArcGIS\\Server"
     }
@@ -1733,7 +1734,7 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-    "version": "12.0",
+    "version": "12.2",
     "server": {
       "wa_name": "server"
     },
@@ -1939,9 +1940,9 @@ Attributes used by the recipe:
 ```JSON
 {
   "arcgis": {
-   "version":"12.0",
+   "version":"12.2",
     "webstyles": {
-      "setup":"C:\\ArcGIS\\12.0\\Setups\\ArcGIS 12.0\\ArcGISWebStyles\\Setup.exe"
+      "setup":"C:\\ArcGIS\\12.2\\Setups\\ArcGIS 12.2\\ArcGISWebStyles\\Setup.exe"
     }
   },
   "run_list": [

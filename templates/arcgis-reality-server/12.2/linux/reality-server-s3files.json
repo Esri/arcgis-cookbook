@@ -1,0 +1,25 @@
+{
+  "arcgis": {
+    "version": "12.2",
+    "repository": {
+      "local_archives": "/opt/software/archives",
+      "server": {
+        "s3bucket": "arcgisstore-us-east-1",
+        "region": "us-east-1",
+        "aws_access_key": "",
+        "aws_secret_access_key": ""
+      },
+      "files": {
+        "ArcGIS_Server_Linux_122_202806.tar.gz": {
+          "subfolder": "12.2/setups"
+        },
+        "ArcGIS_Reality_Server_Runtime_Linux_122_202889.tar.gz": {
+          "subfolder": "12.2/setups"
+        }
+      }
+    }
+  },
+  "run_list": [
+    "recipe[arcgis-repository::s3files2]"
+  ]
+}

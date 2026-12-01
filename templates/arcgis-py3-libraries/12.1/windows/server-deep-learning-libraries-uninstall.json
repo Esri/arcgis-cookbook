@@ -1,0 +1,5 @@
+{
+  "run_list": [
+    "recipe[arcgis-py3-libraries::uninstall_server_deep_learning]"
+  ]
+}

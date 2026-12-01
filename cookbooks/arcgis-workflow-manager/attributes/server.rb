@@ -2,7 +2,7 @@
 # Cookbook Name:: arcgis-workflow-manager
 # Attributes:: server
 #
-# Copyright 2024-2025 Esri
+# Copyright 2024-2026 Esri
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -42,6 +42,11 @@ default['arcgis']['workflow_manager_server'].tap do |server|
                                   'ArcGISWorkflowManagerServer', 'Setup.exe')
 
     case node['arcgis']['version']
+    when '12.2'
+      server['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
+                                            'ArcGIS_Workflow_Manager_Server_122_202819.exe').gsub('/', '\\')
+      server['product_code'] = '{E748ED42-3599-46F4-AF61-05A0C4F5B872}'
+      server['patch_registry'] ='SOFTWARE\\ESRI\\workflowmanager\\Server\\12.2\\Updates'
     when '12.1'
       server['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
                                             'ArcGIS_Workflow_Manager_Server_121_200180.exe').gsub('/', '\\')
@@ -99,6 +104,9 @@ default['arcgis']['workflow_manager_server'].tap do |server|
                                   'ArcGISWorkflowManagerServer', 'Setup.sh')
 
     case node['arcgis']['version']
+    when '12.2'
+      server['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
+                                            'ArcGIS_Workflow_Manager_Server_122_202892.tar.gz')
     when '12.1'
       server['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
                                             'ArcGIS_Workflow_Manager_Server_121_200217.tar.gz')

@@ -2,6 +2,10 @@
 
 This file is used to list changes made in each version of the arcgis-mission cookbook.
 
+## 5.5.0
+
+- Added support for ArcGIS Mission Server 12.2.
+
 ## 5.4.0
 
 - Added support for ArcGIS Mission Server 12.1.

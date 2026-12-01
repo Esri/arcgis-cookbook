@@ -2,7 +2,7 @@
 # Cookbook Name:: arcgis-enterprise
 # Attributes:: webadaptor
 #
-# Copyright 2024-2025 Esri
+# Copyright 2024-2026 Esri
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -37,6 +37,49 @@ default['arcgis']['web_adaptor'].tap do |web_adaptor|
                                                         'Tools\\ConfigureWebAdaptor.exe').gsub('/', '\\')
 
     case node['arcgis']['version']
+    when '12.2'
+      web_adaptor['setup'] = ::File.join(node['arcgis']['repository']['setups'],
+                                         "ArcGIS #{node['arcgis']['version']}",
+                                         'WebAdaptorIIS', 'Setup.exe').gsub('/', '\\')
+      web_adaptor['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
+                                                 'ArcGIS_Web_Adaptor_for_Microsoft_IIS_122_202771.exe').gsub('/', '\\')
+      web_adaptor['product_codes'] = [
+        '{A93851DE-025A-41D7-9E55-14ED8E3C1ECF}', '{EEF7C457-C42B-49AA-97AC-E751B15528B1}',
+        '{9BF760D9-F6FB-48B6-BAB6-F1475674CDC9}', '{67237C4B-A7B2-450D-9FAD-4DE3F26B68A6}',
+        '{F6003E62-66E4-402C-B259-2119EED26E63}', '{CE2BDBA6-6BE3-4312-946E-E6D0BEF09F4A}',
+        '{95B13CBF-D068-4EEB-AE93-879C6FDFF48C}', '{DCC6D353-F0ED-4E00-BC47-AF5F9A48E847}',
+        '{46033004-0BBF-4B71-8D2A-17165CB832C3}', '{ABA1B021-2BAD-4B33-B1CB-470C9F7143B1}',
+        '{DF81589A-71C1-4E81-9CDE-E63B255FCA2E}', '{7EE494DB-B9CF-407B-B318-44051E7775D6}',
+        '{F26E8118-4263-4351-94F6-68796D85A280}', '{19A2B9A5-029D-4CE4-958F-B4FBB3192761}',
+        '{FFA94945-9C86-43EB-BBCF-1AA92BF0A22B}', '{660952FC-E54B-47E7-BC97-FA92D58CA71A}',
+        '{A3E1A47D-08AA-495B-A46B-AE2D45B2EC1A}', '{7A0F59A7-7F3E-48EF-9EA7-4A969598FB98}',
+        '{0DF0991D-8C22-4DB0-9026-EE54F9737487}', '{27A8B402-950C-43D7-AF9A-1EC70B150627}',
+        '{01BCD1CC-81BE-498B-B6CF-2C72956C8DB4}', '{0076F206-A293-4506-9DF7-523392C450CF}',
+        '{883FF7AB-9BE2-44C0-B662-E82A148DB09C}', '{4EE2382D-DA30-4911-9C05-AB9C6AB052A0}',
+        '{F8788A81-107A-45B1-AD87-032752A70046}', '{224CD3D3-91EC-4962-9F3F-1B10DCA1E1CF}',
+        '{4DFC90EB-8CB4-4DE0-85E2-006BD5FE94CD}', '{73EB7177-A74E-4273-9083-B9296E0A75A6}',
+        '{0815659D-DB7F-44B9-B918-7A4622F892D1}', '{990D2D04-87E8-4AE5-BEF2-C2E84555C7DF}',
+        '{A2FF665E-EED6-4BE5-8169-CC8380D172CA}', '{B45EAC88-899B-4AD2-9E57-B11431AEA856}',
+        '{4CAD205D-F494-48E9-A984-1A2CBE9CE3EF}', '{706ED804-C8B7-4453-AF48-A4C0D629BCBE}',
+        '{3F67E94C-D741-4062-B377-E44799A1D377}', '{50465361-13EB-400A-810C-2E50C355AF4D}',
+        '{6126EF79-2D1F-4E00-9746-07E726B53096}', '{7E8DB7F6-E6DE-4678-841E-90F706579AC8}',
+        '{98C7ED8D-A5FD-4001-B928-AB875E2C66A1}', '{B9E39316-4A5C-40EC-9C14-5C61E85A7989}',
+        '{D13F5141-84DA-4E10-B3C2-C9FC8C1BA06F}'
+      ]
+
+      web_adaptor['config_web_adaptor_exe'] = ::File.join(ENV['CommonProgramFiles'],
+                                                          'ArcGIS\\WebAdaptor\\IIS',
+                                                          node['arcgis']['version'],
+                                                          'Tools\\ConfigureWebAdaptor.exe').gsub('/', '\\')
+
+      web_adaptor['patch_registry'] ='SOFTWARE\\ESRI\\ArcGIS Web Adaptor (IIS) 12.2\\Updates'
+
+      # ASP.NET Core Runtime 10 Hosting Bundle and Web Deploy 4.0 are required by ArcGIS Web Adaptor IIS 12.2. 
+      web_adaptor['dotnet_setup_url'] = 'https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.8/dotnet-hosting-10.0.8-win.exe'
+      web_adaptor['dotnet_setup_path'] = ::File.join(node['arcgis']['repository']['setups'], 'dotnet-hosting-10.0.8-win.exe').gsub('/', '\\')
+
+      web_adaptor['web_deploy_setup_url'] = 'https://download.microsoft.com/download/webdeploy_amd64_en-US.msi'
+      web_adaptor['web_deploy_setup_path'] = ::File.join(node['arcgis']['repository']['setups'], 'WebDeploy_amd64_en-US.msi').gsub('/', '\\')
     when '12.1'
       web_adaptor['setup'] = ::File.join(node['arcgis']['repository']['setups'],
                                          "ArcGIS #{node['arcgis']['version']}",
@@ -387,6 +430,27 @@ default['arcgis']['web_adaptor'].tap do |web_adaptor|
     # Product codes used to uninstall ArcGIS Web Adaptor during upgrades.
     # The list includes the first two-four product codes form each supported ArcGIS version.
     web_adaptor['all_product_codes'] = [
+      '{A93851DE-025A-41D7-9E55-14ED8E3C1ECF}', '{EEF7C457-C42B-49AA-97AC-E751B15528B1}', # 12.2
+      '{9BF760D9-F6FB-48B6-BAB6-F1475674CDC9}', '{67237C4B-A7B2-450D-9FAD-4DE3F26B68A6}',
+      '{F6003E62-66E4-402C-B259-2119EED26E63}', '{CE2BDBA6-6BE3-4312-946E-E6D0BEF09F4A}',
+      '{95B13CBF-D068-4EEB-AE93-879C6FDFF48C}', '{DCC6D353-F0ED-4E00-BC47-AF5F9A48E847}',
+      '{46033004-0BBF-4B71-8D2A-17165CB832C3}', '{ABA1B021-2BAD-4B33-B1CB-470C9F7143B1}',
+      '{DF81589A-71C1-4E81-9CDE-E63B255FCA2E}', '{7EE494DB-B9CF-407B-B318-44051E7775D6}',
+      '{F26E8118-4263-4351-94F6-68796D85A280}', '{19A2B9A5-029D-4CE4-958F-B4FBB3192761}',
+      '{FFA94945-9C86-43EB-BBCF-1AA92BF0A22B}', '{660952FC-E54B-47E7-BC97-FA92D58CA71A}',
+      '{A3E1A47D-08AA-495B-A46B-AE2D45B2EC1A}', '{7A0F59A7-7F3E-48EF-9EA7-4A969598FB98}',
+      '{0DF0991D-8C22-4DB0-9026-EE54F9737487}', '{27A8B402-950C-43D7-AF9A-1EC70B150627}',
+      '{01BCD1CC-81BE-498B-B6CF-2C72956C8DB4}', '{0076F206-A293-4506-9DF7-523392C450CF}',
+      '{883FF7AB-9BE2-44C0-B662-E82A148DB09C}', '{4EE2382D-DA30-4911-9C05-AB9C6AB052A0}',
+      '{F8788A81-107A-45B1-AD87-032752A70046}', '{224CD3D3-91EC-4962-9F3F-1B10DCA1E1CF}',
+      '{4DFC90EB-8CB4-4DE0-85E2-006BD5FE94CD}', '{73EB7177-A74E-4273-9083-B9296E0A75A6}',
+      '{0815659D-DB7F-44B9-B918-7A4622F892D1}', '{990D2D04-87E8-4AE5-BEF2-C2E84555C7DF}',
+      '{A2FF665E-EED6-4BE5-8169-CC8380D172CA}', '{B45EAC88-899B-4AD2-9E57-B11431AEA856}',
+      '{4CAD205D-F494-48E9-A984-1A2CBE9CE3EF}', '{706ED804-C8B7-4453-AF48-A4C0D629BCBE}',
+      '{3F67E94C-D741-4062-B377-E44799A1D377}', '{50465361-13EB-400A-810C-2E50C355AF4D}',
+      '{6126EF79-2D1F-4E00-9746-07E726B53096}', '{7E8DB7F6-E6DE-4678-841E-90F706579AC8}',
+      '{98C7ED8D-A5FD-4001-B928-AB875E2C66A1}', '{B9E39316-4A5C-40EC-9C14-5C61E85A7989}',
+      '{D13F5141-84DA-4E10-B3C2-C9FC8C1BA06F}',
       '{3EBF5B44-4B62-4E7D-ADF8-2F1BE4419867}', '{10E702C4-5461-45C2-9BF7-0E4861D4CB15}', #12.1
       '{CFEF5F3A-9B91-4124-8863-C724282F3DD1}', '{37E9E565-596E-4C47-8319-A57E404988A0}',
       '{6F91314C-BC9A-4AF9-94B7-1F12FB68BB09}', '{B978AEF5-56CC-4D75-A8A5-72369B307F0C}',
@@ -571,6 +635,9 @@ default['arcgis']['web_adaptor'].tap do |web_adaptor|
     web_adaptor['war_file'] = 'arcgis.war'
 
     case node['arcgis']['version']
+    when '12.2'
+      web_adaptor['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
+                                                 'ArcGIS_Web_Adaptor_Java_Linux_122_202881.tar.gz')                                                
     when '12.1'
       web_adaptor['setup_archive'] = ::File.join(node['arcgis']['repository']['archives'],
                                                  'ArcGIS_Web_Adaptor_Java_Linux_121_200209.tar.gz')                                                

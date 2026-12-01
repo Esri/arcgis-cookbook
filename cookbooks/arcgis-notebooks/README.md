@@ -3,7 +3,7 @@ layout: default
 title: "arcgis-notebooks cookbook"
 category: cookbooks
 item: arcgis-notebooks
-version: 5.4.0
+version: 5.5.0
 latest: true
 ---
 
@@ -22,6 +22,7 @@ This cookbook installs and configures ArcGIS Notebook Server.
 * 11.5
 * 12.0
 * 12.1
+* 12.2
 
 ## Supported ArcGIS software
 
@@ -88,7 +89,7 @@ The following cookbooks are required:
 * `node['arcgis']['notebook_server']['install_system_requirements']` = Enable system-level configuration for ArcGIS Notebook Server. Default value is `true`.
 * `node['arcgis']['notebook_server']['install_samples_data']` = (DEPRECATED) If set to `true`, the arcgis-notebooks::server recipe includes the arcgis-notebooks::data recipe. Default value is `false`.
 * `node['arcgis']['notebook_server']['install_docker']` = If set to `true`, the arcgis-notebooks::docker recipe installs the Docker engine. Default value is `false` for RHEL Linux and `true` otherwise.
-* `node['arcgis']['notebook_server']['docker_version']` = Docker engine version to install. Default value is `29.3.1`.
+* `node['arcgis']['notebook_server']['docker_version']` = Docker engine version to install. Default value is `29.6.0`.
 * `node['arcgis']['notebook_server']['docker_repository_url']` = Docker repository URL. Default value is `https://download.docker.com`.
 * `node['arcgis']['notebook_server']['docker_daemon_json']` = Docker daemon.json configuration. Default value is `{"features": {"containerd-snapshotter": false},"iptables": true}`.
 * `node['arcgis']['notebook_server']['ports']` = Ports to open for Notebook Servier in the Windows firewall. Default is `11443`.
@@ -161,13 +162,13 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.1",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "notebook_server": {
-            "setup_archive": "/opt/software/esri/ArcGIS_Notebook_Server_Linux_121_200216.tar.gz",
-            "standard_images": "/opt/software/esri/ArcGIS_Notebook_Docker_Standard_121_200175.tar.gz",
-            "advanced_images": "/opt/software/esri/ArcGIS_Notebook_Docker_Advanced_121_200176.tar.gz",
-            "authorization_file": "/opt/software/esri/notebooksadvsvr_121.prvc",
+            "setup_archive": "/opt/software/esri/ArcGIS_Notebook_Server_Linux_122_202886.tar.gz",
+            "standard_images": "/opt/software/esri/ArcGIS_Notebook_Docker_Standard_122_202887.tar.gz",
+            "advanced_images": "/opt/software/esri/ArcGIS_Notebook_Docker_Advanced_122_202888.tar.gz",
+            "authorization_file": "/opt/software/esri/notebooksadvsvr_122.prvc",
             "license_level": "advanced",
             "install_dir": "/home/arcgis",
             "server_directories_root": "/home/arcgis/notebookserver/usr/directories",
@@ -192,14 +193,14 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.1",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "web_server": {
             "webapp_dir": "/opt/tomcat_arcgis/webapps"
         },
         "web_adaptor": {
             "install_dir": "/",
-            "setup_archive": "/opt/software/esri/ArcGIS_Web_Adaptor_Java_Linux_121_200209.tar.gz"
+            "setup_archive": "/opt/software/esri/ArcGIS_Web_Adaptor_Java_Linux_122_202881.tar.gz"
         },
         "notebook_server": {
             "wa_name": "notebooks"
@@ -256,13 +257,13 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.1",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "notebook_server": {
-            "setup_archive": "/opt/software/esri/ArcGIS_Notebook_Server_Linux_121_200216.tar.gz",
-            "standard_images": "/opt/software/esri/ArcGIS_Notebook_Docker_Standard_121_200175.tar.gz",
-            "advanced_images": "/opt/software/esri/ArcGIS_Notebook_Docker_Advanced_121_200176.tar.gz",
-            "authorization_file": "/opt/software/esri/notebooksadvsvr_121.prvc",
+            "setup_archive": "/opt/software/esri/ArcGIS_Notebook_Server_Linux_122_202886.tar.gz",
+            "standard_images": "/opt/software/esri/ArcGIS_Notebook_Docker_Standard_122_202887.tar.gz",
+            "advanced_images": "/opt/software/esri/ArcGIS_Notebook_Docker_Advanced_122_202888.tar.gz",
+            "authorization_file": "/opt/software/esri/notebooksadvsvr_122.prvc",
             "license_level": "advanced",
             "admin_username": "siteadmin",
             "admin_password": "<password>",
@@ -295,13 +296,13 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.1",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "notebook_server": {
-            "setup_archive": "/opt/software/esri/ArcGIS_Notebook_Server_Linux_121_200216.tar.gz",
-            "standard_images": "/opt/software/esri/ArcGIS_Notebook_Docker_Standard_121_200175.tar.gz",
-            "advanced_images": "/opt/software/esri/ArcGIS_Notebook_Docker_Advanced_121_200176.tar.gz",
-            "authorization_file": "/opt/software/esri/notebooksadvsvr_121.prvc",
+            "setup_archive": "/opt/software/esri/ArcGIS_Notebook_Server_Linux_122_202886.tar.gz",
+            "standard_images": "/opt/software/esri/ArcGIS_Notebook_Docker_Standard_122_202887.tar.gz",
+            "advanced_images": "/opt/software/esri/ArcGIS_Notebook_Docker_Advanced_122_202888.tar.gz",
+            "authorization_file": "/opt/software/esri/notebooksadvsvr_122.prvc",
             "license_level": "advanced",
             "admin_username": "siteadmin",
             "admin_password": "<password>",
@@ -328,14 +329,14 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.1",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "web_server": {
             "webapp_dir": "/opt/tomcat_arcgis/webapps"
         },
         "web_adaptor": {
             "install_dir": "/",
-            "setup_archive": "/opt/software/esri/ArcGIS_Web_Adaptor_Java_Linux_121_200209.tar.gz"
+            "setup_archive": "/opt/software/esri/ArcGIS_Web_Adaptor_Java_Linux_122_202881.tar.gz"
         },
         "notebook_server": {
             "url": "https://hostname:11443",
@@ -360,7 +361,7 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.1",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "notebook_server": {
             "install_dir": "/home/arcgis"
@@ -381,7 +382,7 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.1",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "notebook_server": {
             "install_dir": "/home/arcgis"
@@ -402,7 +403,7 @@ Attributes used by the recipe:
 ```JSON
 {
     "arcgis": {
-        "version": "12.1",
+        "version": "12.2",
         "run_as_user": "arcgis",
         "web_server": {
             "webapp_dir": "/opt/tomcat_arcgis/webapps"
