@@ -11,6 +11,14 @@ order: 6
 
 Changes made in each version of the Chef Cookbooks for ArcGIS.
 
+## 5.5.0
+
+- Added support for ArcGIS Enterprise 12.2.
+- Added support for ArcGIS Pro 3.8.
+- Added arcgis-data-pipelines cookbook.
+- Added arcgis-py3-libraries cookbook.
+- Added arcgis-reality cookbook.
+
 ## 5.4.0
 
 - Removed arcgis-insights and arcgis-license-manager cookbooks.
